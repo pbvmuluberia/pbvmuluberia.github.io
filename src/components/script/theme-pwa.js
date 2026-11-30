@@ -1,4 +1,9 @@
-// 1. Define Color Palettes
+/**
+ * theme-pwa.js
+ * Initializes saved theme/language state, dynamically updates PWA theme
+ * meta tags and manifest colors, and registers the service worker.
+ */
+
 const THEME_COLORS = {
     light: {
         background: "#f9e9d2",
@@ -10,18 +15,22 @@ const THEME_COLORS = {
     }
 };
 
-// 2. Function to Update Colors Dynamically
+/**
+ * Updates browser theme meta tags and regenerates the dynamic web app manifest
+ * to match the active theme mode.
+ * @param {'light'|'dark'} mode
+ */
 window.updatePwaTheme = async function(mode) {
     const colors = THEME_COLORS[mode] || THEME_COLORS.light;
-    
-    // A. Update Browser UI (Meta Tags)
+
+    // Update browser UI meta tags
     const themeMeta = document.getElementById('meta-theme-color');
     const statusMeta = document.getElementById('meta-apple-status-bar');
-    
+
     if (themeMeta) themeMeta.setAttribute('content', colors.theme);
     if (statusMeta) statusMeta.setAttribute('content', colors.theme);
 
-    // B. Update Manifest (Splash Screen & Install Color)
+    // Regenerate manifest blob with updated splash screen and theme colors
     const manifestElement = document.getElementById('app-manifest');
     if (manifestElement) {
         try {
@@ -34,7 +43,7 @@ window.updatePwaTheme = async function(mode) {
             const stringManifest = JSON.stringify(manifest);
             const blob = new Blob([stringManifest], {type: 'application/json'});
             const manifestURL = URL.createObjectURL(blob);
-            
+
             manifestElement.setAttribute('href', manifestURL);
         } catch (error) {
             console.log('Could not update dynamic manifest:', error);
@@ -42,26 +51,21 @@ window.updatePwaTheme = async function(mode) {
     }
 };
 
-// 3. Initialize Theme & Language
+/** Restores saved theme and language preferences on initial script load. */
 function initThemeAndPwa() {
     const savedTheme = localStorage.getItem('theme') || 'light';
-    
-    // Apply CSS class immediately
+
     if (savedTheme === 'dark') {
         document.documentElement.classList.add('dark-theme');
     }
 
-    // Apply Dynamic Colors
     window.updatePwaTheme(savedTheme);
-
-    // Restore Language
     window.savedLang = localStorage.getItem('language') || 'bn';
 }
 
-// Run initialization immediately
 initThemeAndPwa();
 
-// 4. Service Worker Registration
+// Register the PWA service worker
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js')

@@ -27,7 +27,6 @@
 
     <!-- Scripts -->
     <script src="../../script/components.js" defer></script>
-    <!-- Assuming data.js and utils.js exist in your project as referenced in index.html -->
     <script src="../../script/data.js" defer></script>
     <script src="../../script/utils.js" defer></script>
     <script src="../../script/modal.js" defer></script>
@@ -36,19 +35,17 @@
 
     <script>
         (function () {
-            // 1. Restore Theme immediately
+            // Restore theme and language before first paint to prevent FOUC
             const savedTheme = localStorage.getItem('theme');
             if (savedTheme === 'dark') {
                 document.documentElement.classList.add('dark-theme');
             }
 
-            // 2. Restore Language immediately
             window.savedLang = localStorage.getItem('language') || 'bn';
         })();
     </script>
 
     <style>
-        /* Helper for language toggling visibility if not in style.css */
         .lang-content {
             display: none;
         }
@@ -1369,9 +1366,8 @@
         </div>
     </div>
 
-    <!-- Img Modal -->
+    <!-- Image Lightbox Modal -->
     <dialog id="modal" style="margin: auto;">
-        <!-- The expanding-image class will be toggled here -->
         <img src="" alt="Expanded Image" id="modalImage">
     </dialog>
 
@@ -1380,17 +1376,15 @@
     <button id="scrollToTopBtn" onclick="scrollToTop()" aria-label="Scroll to top"><i
             class="fa-solid fa-arrow-up"></i></button>
 
-    <!-- ACTIVATING THE SCROLL FUNCTION -->
+    <!-- Gallery scroll and pagination dots -->
     <script>
         document.addEventListener("DOMContentLoaded", () => {
-            // Apply horizontal scroll to both language sections.
             if (typeof enableMouseWheelScroll === 'function') {
                 enableMouseWheelScroll('galleryScroll');
                 enableMouseWheelScroll('galleryScroll-bn');
                 console.log("Horizontal scroll enabled for both galleries");
             }
 
-            // Initialize dot indicators for both galleries
             if (typeof setupGalleryDots === 'function') {
                 setupGalleryDots('galleryScroll', 'galleryDots');
                 setupGalleryDots('galleryScroll-bn', 'galleryDots-bn');

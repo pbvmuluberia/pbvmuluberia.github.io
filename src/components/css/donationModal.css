@@ -1,4 +1,4 @@
-/* ------------------------- DONATION MODAL ------------------------- */
+/* Donation Modal */
 
 .donation-card {
     background-color: var(--surface-color);
@@ -58,7 +58,6 @@
     background-color: var(--surface-color);
     font-weight: var(--font-weight-semi);
     cursor: pointer;
-    /* FIX: Optimized transition */
     transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
 
     &[data-amount="100"] {
@@ -131,7 +130,6 @@
     color: var(--surface-color);
     font-weight: var(--font-weight-semi);
     cursor: pointer;
-    /* FIX: Optimized transition */
     transition: filter 0.3s, transform 0.3s;
     margin-bottom: 0.5rem;
     margin-top: var(--space-sm);

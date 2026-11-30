@@ -26,7 +26,6 @@
 
     <!-- Scripts -->
     <script src="../../script/components.js" defer></script>
-    <!-- Assuming data.js and utils.js exist in your project as referenced in index.html -->
     <script src="../../script/data.js" defer></script>
     <script src="../../script/utils.js" defer></script>
     <script src="../../script/modal.js" defer></script>
@@ -34,19 +33,17 @@
 
     <script>
         (function () {
-            // 1. Restore Theme immediately
+            // Restore theme and language before first paint to prevent FOUC
             const savedTheme = localStorage.getItem('theme');
             if (savedTheme === 'dark') {
                 document.documentElement.classList.add('dark-theme');
             }
 
-            // 2. Restore Language immediately
             window.savedLang = localStorage.getItem('language') || 'bn';
         })();
     </script>
 
     <style>
-        /* Helper for language toggling visibility if not in style.css */
         .lang-content {
             display: none;
         }
@@ -102,10 +99,8 @@
             <section class="gallery-section">
                 <h2 class="section-heading">Ceremony Highlights</h2>
 
-                <!-- IMPORTANT: Added id="galleryScroll" here so the JS can find it -->
+                <!-- Image gallery scroll container -->
                 <div class="scroll-container" id="galleryScroll">
-                    <!-- Replace sources with actual images -->
-                    <!-- Replace sources with actual images -->
                     <figure class="scroll-item">
                         <img src="../../../gallary/vigyan adda 25/25_vigyan_adda_slide 1.jpeg" alt="Inauguration">
                         <figcaption class="item-caption">Fig.1 - Dr. Arun Jasu on <i>"Science for Society"</i>
@@ -147,7 +142,7 @@
                         <figcaption class="item-caption">Fig.8 - All Students</figcaption>
                     </figure>
                 </div>
-                <!-- NEW: Dot Indicator Container -->
+                <!-- Pagination dot indicators -->
                 <div class="scroll-dots" id="galleryDots"></div>
             </section>
 
@@ -262,53 +257,6 @@
                 </div>
             </ul>
 
-            <!-- Program Schedule 
-            <section class="program-schedule-section">
-                <h2 class="section-heading">Program Schedule</h2>
-                <div class="program-entry">
-                    <div class="time-slot">02:40 PM</div>
-                    <div class="event-details">
-                        <h4>Inaugural Ceremony</h4>
-                        <p>Flag Hoisting and Mourning</p>
-                    </div>
-                </div>
-                <div class="program-entry">
-                    <div class="time-slot">02:50 PM</div>
-                    <div class="event-details">
-                        <h4>Cultural Program</h4>
-                        <p>Performances by local artists and members.</p>
-                    </div>
-                </div>
-                <div class="program-entry">
-                    <div class="time-slot">03:00 PM</div>
-                    <div class="event-details">
-                        <h4>Keynote Address</h4>
-                        <p>By Dr. Arun Jasu on <i>"Science for Society"</i>.</p>
-                    </div>
-                </div>
-                <div class="program-entry">
-                    <div class="time-slot">03:30 PM</div>
-                    <div class="event-details">
-                        <h4>Cultural Program</h4>
-                        <p>Performances by local artists and members.</p>
-                    </div>
-                </div>
-                <div class="program-entry">
-                    <div class="time-slot">03:50 PM</div>
-                    <div class="event-details">
-                        <h4>Keynote Address</h4>
-                        <p>By Adv. Khairul Basar on <i>"A Proud Journey of 40 Years"</i>.</p>
-                    </div>
-                </div>
-                <div class="program-entry">
-                    <div class="time-slot">04:35 PM</div>
-                    <div class="event-details">
-                        <h4>Cultural Program</h4>
-                        <p>Performances by local artists and members.</p>
-                    </div>
-                </div>
-            </section> -->
-
             <!-- Special Program -->
             <section class="program-section">
                 <div class="program-card">
@@ -362,49 +310,6 @@
 
                     </div>
             </section>
-
-            <!-- Program Schedule 
-            <section class="program-schedule-section">
-                <div class="program-entry">
-                    <div class="time-slot">05:15 PM</div>
-                    <div class="event-details">
-                        <h4>Cultural Program</h4>
-                        <p>Performances by local artists and members.</p>
-                    </div>
-                </div>
-                <div class="program-entry">
-                    <div class="time-slot">05:30 PM</div>
-                    <div class="event-details">
-                        <h4>Keynote Address</h4>
-                        <p>By Kalikrishna Jasu on <i>"Our future goals"</i>.</p>
-                    </div>
-                </div>
-                <div class="program-entry">
-                    <div class="time-slot">05:50 PM</div>
-                    <div class="event-details">
-                        <h4>Closing Ceremony</h4>
-                        <p>Thanking the audience and closing remarks.</p>
-                    </div>
-                </div>
-            </section> -->
-
-            <!-- Videos Section 
-            <section class="video-section">
-                <h2 class="section-heading">Video Archives</h2>
-                <div class="video-container">
-                    <div class="video-wrapper">
-            <iframe src="https://www.youtube.com/embed/tXWPf0HQd5U" loading="lazy" title="Color Test in water"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen></iframe>
-        </div>
-        <div class="video-wrapper">
-            <iframe src="https://www.youtube.com/embed/W_VmFFmA7bM" loading="lazy"
-                title="Led Chromate adulteration test"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen></iframe>
-        </div>
-    </div>
-    </section> -->
         </div>
     </div>
 
@@ -424,9 +329,8 @@
             <section class="gallery-section">
                 <h2 class="section-heading">অনুষ্ঠানের বিশেষ মুহূর্ত</h2>
 
-                <!-- IMPORTANT: Added id="galleryScroll-bn" here so the JS can find it -->
+                <!-- Image gallery scroll container -->
                 <div class="scroll-container" id="galleryScroll-bn">
-                    <!-- Replace sources with actual images -->
                     <figure class="scroll-item">
                         <img src="../../../gallary/vigyan adda 25/25_vigyan_adda_slide 1.jpeg" alt="উদ্বোধন">
                         <figcaption class="item-caption">চিত্র.১ - ডাক্তার অরুন জাসু - <i>"সমাজের জন্য বিজ্ঞান"</i>
@@ -467,7 +371,7 @@
                         <figcaption class="item-caption">চিত্র.৮ - সমস্ত ছাত্র ও ছাত্রীরা</figcaption>
                     </figure>
                 </div>
-                <!-- NEW: Dot Indicator Container -->
+                <!-- Pagination dot indicators -->
                 <div class="scroll-dots" id="galleryDots-bn"></div>
             </section>
 
@@ -582,55 +486,6 @@
                 </div>
             </section>
 
-            <!-- Program Schedule 
-            <section class="program-schedule-section">
-                <h2 class="section-heading">অনুষ্ঠানের সময়সূচি</h2>
-                <div class="program-entry">
-                    <div class="time-slot">দুপুর ০২:৪০</div>
-                    <div class="event-details">
-                        <h4>উদ্বোধনী</h4>
-                        <p>পতাকা উত্তোলন ও শোকপালন</p>
-                    </div>
-                </div>
-                <div class="program-entry">
-                    <div class="time-slot">দুপুর ০২:৫০</div>
-                    <div class="event-details">
-                        <h4>সাংস্কৃতিক অনুষ্ঠান</h4>
-                        <p>উপস্থিত সদস্য ও কলাকুশলীদের গান ও কবিতা</p>
-                    </div>
-                </div>
-                <div class="program-entry">
-                    <div class="time-slot">দুপুর ০৩:০০</div>
-                    <div class="event-details">
-                        <h4>বক্তব্য</h4>
-                        <p>ডাক্তার অরুন জাসু - <i>"সমাজের জন্য বিজ্ঞান"</i>
-                        <p>
-                    </div>
-                </div>
-                <div class="program-entry">
-                    <div class="time-slot">বিকাল ০৩:৩০</div>
-                    <div class="event-details">
-                        <h4>সাংস্কৃতিক অনুষ্ঠান</h4>
-                        <p>উপস্থিত সদস্য ও কলাকুশলীদের গান ও কবিতা</p>
-                    </div>
-                </div>
-                <div class="program-entry">
-                    <div class="time-slot">বিকাল ০৩:৫০</div>
-                    <div class="event-details">
-                        <h4>বক্তব্য</h4>
-                        <p>সেখ খায়রুল বাসার - <i>"আমাদের চার দশক"</i>
-                        <p>
-                    </div>
-                </div>
-                <div class="program-entry">
-                    <div class="time-slot">বিকাল ০৪:৩৫</div>
-                    <div class="event-details">
-                        <h4>সাংস্কৃতিক অনুষ্ঠান</h4>
-                        <p>উপস্থিত সদস্য ও কলাকুশলীদের গান ও কবিতা</p>
-                    </div>
-                </div>
-            </section> -->
-
             <!-- Special Program -->
             <section class="program-section">
                 <div class="program-card">
@@ -680,74 +535,24 @@
                         </ul>
                     </div>
             </section>
-
-            <!-- Program Schedule 
-            <section class="program-schedule-section">
-                <div class="program-entry">
-                    <div class="time-slot">বিকাল ০৫:১৫</div>
-                    <div class="event-details">
-                        <h4>সাংস্কৃতিক অনুষ্ঠান</h4>
-                        <p>উপস্থিত সদস্য ও কলাকুশলীদের গান ও কবিতা</p>
-                    </div>
-                </div>
-                <div class="program-entry">
-                    <div class="time-slot">বিকাল ০৫:৩০</div>
-                    <div class="event-details">
-                        <h4>বক্তব্য</h4>
-                        <p>কালীকৃষ্ণ জাসু - <i>"আমাদের ভবিষ্যতের কর্মসূচনা"</i></p>
-                    </div>
-                </div>
-                <div class="program-entry">
-                    <div class="time-slot">বিকাল ০৫:৫০</div>
-                    <div class="event-details">
-                        <h4>সমাপ্তি</h4>
-                        <p>"দর্শকদের ধন্যবাদ এবং সমাপনী বক্তব্য।"</p>
-                    </div>
-                </div>
-            </section> -->
-
-            <!-- Videos Section 
-            <section class="video-section">
-                <h2 class="section-heading">ভিডিও</h2>
-                <div class="video-container">
-                    <div class="video-wrapper">
-
-                        <iframe src="https://www.youtube.com/embed/tXWPf0HQd5U" loading="lazy"
-                            title="Color Test in water"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            allowfullscreen></iframe>
-                    </div>
-                    <div class="video-wrapper">
-                        <iframe src="https://www.youtube.com/embed/W_VmFFmA7bM" loading="lazy"
-                            title="Led Chromate adulteration test"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            allowfullscreen></iframe>
-                    </div>
-                </div>
-            </section> -->
         </div>
     </div>
-
-
-    <!-- Modals -->
 
     <!-- Scroll To Top -->
     <button id="scrollToTopBtn" onclick="scrollToTop()" aria-label="Scroll to top"><i
             class="fa-solid fa-arrow-up"></i></button>
 
-    <!-- ACTIVATING THE SCROLL FUNCTION -->
+    <!-- Gallery scroll and pagination dots -->
     <script>
         document.addEventListener("DOMContentLoaded", () => {
-            // Apply horizontal scroll to both language sections. Note: the Bengali section ID is set to 'galleryScroll-bn'
             if (typeof enableMouseWheelScroll === 'function') {
                 enableMouseWheelScroll('galleryScroll');
-                enableMouseWheelScroll('galleryScroll-bn'); // Apply to the new Bengali gallery
+                enableMouseWheelScroll('galleryScroll-bn');
                 console.log("Horizontal scroll enabled for both galleries");
             } else {
                 console.error("enableMouseWheelScroll function not found in utils.js");
             }
 
-            // NEW: Initialize dot indicators for both galleries
             if (typeof setupGalleryDots === 'function') {
                 setupGalleryDots('galleryScroll', 'galleryDots');
                 setupGalleryDots('galleryScroll-bn', 'galleryDots-bn');

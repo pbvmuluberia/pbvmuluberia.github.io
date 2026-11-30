@@ -1,4 +1,4 @@
-/* Gruvbox-inspired custom theme colors - OPTIMIZED & ACCESSIBLE */
+/* style.css - Global theme variables, base typography, layout, and shared UI controls */
 
 ::view-transition-old(root) {
     animation-delay: 500ms;
@@ -41,7 +41,7 @@
 }
 
 :root {
-    /* --- Z-INDEX REGISTRY (No more magic numbers) --- */
+    /* Z-index layers */
     --z-negative: -1;
     --z-normal: 1;
     --z-badge: 10;
@@ -52,7 +52,7 @@
     --z-modal: 1100;
     --z-toast: 2000;
 
-    /* --- Spacing System (Standardized) --- */
+    /* Spacing scale */
     --space-xs: 5px;
     --space-sm: 10px;
     --space-md: 20px;
@@ -61,7 +61,7 @@
     --space-2xl: 50px;
     --space-3xl: 80px;
 
-    /* --- Text Variables --- */
+    /* Typography */
     --font-heading: 'Georgia', 'Times New Roman', serif;
     --font-body: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
@@ -121,7 +121,7 @@ body {
 
     color-scheme: light;
 
-    /* --- Light Theme --- */
+    /* Light theme */
     --background-color: hsla(35, 76%, 90%, 1);
     --nav-menu-color: hsla(35, 75%, 80%, 1);
     --surface-color: hsl(36, 76%, 95%);
@@ -162,7 +162,7 @@ body {
 :root[data-theme="dark"] body {
     color-scheme: dark;
 
-    /* --- Dark Gruvbox Theme --- */
+    /* Dark theme */
     --background-color: hsla(0, 0%, 15%, 1);
     --nav-menu-color: hsla(0, 0%, 5%, 1);
     --surface-color: hsl(20, 0%, 20%);
@@ -203,7 +203,7 @@ body {
     :root:not([data-theme="light"]) body {
         color-scheme: dark;
 
-        /* --- Dark Gruvbox Theme --- */
+        /* Dark theme */
         --background-color: hsla(0, 0%, 15%, 1);
         --nav-menu-color: hsla(0, 0%, 5%, 1);
         --surface-color: hsl(20, 0%, 20%);
@@ -248,7 +248,7 @@ body {
     transition: background-color 0.3s ease,
         color 0.3s ease;
 
-    /* MOBILE: Add padding to bottom so content isn't hidden behind the fixed nav */
+    /* Mobile: reserve bottom space for the fixed navbar */
     padding-bottom: calc(var(--nav-height) + var(--space-md));
 }
 
@@ -313,7 +313,7 @@ a {
     }
 }
 
-/* ------------------------- HERO SECTION ------------------------- */
+/* Hero Section */
 .container {
     position: relative;
     top: 0;
@@ -406,7 +406,7 @@ a {
     }
 }
 
-/* ------------------------- MAIN CONTENT ------------------------- */
+/* Main Content */
 .main-content {
     padding: var(--space-2xl) var(--container-padding);
     min-height: 100vh;
@@ -481,7 +481,7 @@ a {
     flex-direction: column;
 }
 
-/* ------------------------- BUTTON ------------------------- */
+/* Buttons */
 
 .donate-btn {
     color: color-mix(in srgb, var(--primary-color), white 60%);
@@ -549,7 +549,7 @@ a {
     position: fixed;
     right: var(--space-md);
 
-    /* MOBILE: Position above the bottom navbar */
+    /* Mobile: position above the fixed bottom navbar */
     bottom: calc(var(--nav-height) + var(--space-md) + 10px + var(--space-sm));
 
     background-color: var(--primary-color);
@@ -584,12 +584,12 @@ a {
 }
 
 
-/* ------------------------- SCROLL TO TOP ------------------------- */
+/* Scroll to Top Button */
 
 #scrollToTopBtn {
     position: fixed;
 
-    /* MOBILE: Position above the bottom navbar */
+    /* Mobile: position above the fixed bottom navbar */
     bottom: calc(var(--nav-height) + var(--space-md) + 10px + var(--space-sm));
     right: var(--space-md);
 
@@ -629,7 +629,7 @@ html {
     scroll-behavior: smooth;
 }
 
-/* FIX: Reduced Motion Support */
+/* Respect reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
 
     *,
@@ -642,10 +642,9 @@ html {
     }
 }
 
-/* ------------------------- DESKTOP OVERRIDES ------------------------- */
+/* Desktop Overrides */
 @media (min-width: 980px) {
 
-    /* RESET BODY PADDING */
     body {
         padding-bottom: 0;
     }
@@ -663,7 +662,6 @@ html {
         height: 70vh;
     }
 
-    /* RESET BUTTON POSITIONS */
     .install-btn {
         bottom: calc(var(--space-3xl) - var(--space-xs));
     }

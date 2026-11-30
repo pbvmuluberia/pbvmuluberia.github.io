@@ -1,11 +1,18 @@
-/* src/components/script/components.js */
+/**
+ * components.js
+ * Generates reusable HTML components (navbar, hero, modals, school list)
+ * injected into pages via ComponentGenerator.
+ */
 
 const ComponentGenerator = {
-    // 1. THE NAVBAR HTML
+    /**
+     * Returns the navbar HTML, marking the given page as active.
+     * @param {string} activePageId - The body id of the current page.
+     */
     getNavbar: function (activePageId) {
         const isActive = (id) => activePageId === id ? 'active-tab' : '';
 
-        // Define a map of page IDs to their FontAwesome icons
+        // Maps each page id to its mobile label emoji
         const iconMap = {
             'home': '🏡',
             'about': '🙋🏾‍♀️',
@@ -84,8 +91,14 @@ const ComponentGenerator = {
         `;
     },
 
-    // 2. THE HERO/CAROUSEL HTML (NEW COMPONENT)
-    // Reduces repetition in Home, About, Projects, Publications, and Download pages
+    /**
+     * Returns the hero/banner HTML for a given page.
+     * Used on Home, About, Projects, Publications, and Download pages.
+     * @param {string} titleKey   - i18n key for the hero title.
+     * @param {string} descKey    - i18n key for the hero description.
+     * @param {string} btnKey     - i18n key for the primary action button.
+     * @param {string} bgImage    - URL of the background image.
+     */
     getHero: function (titleKey, descKey, btnKey, bgImage) {
         return `
         
@@ -113,7 +126,7 @@ const ComponentGenerator = {
         </div>`;
     },
 
-    // 3. THE DONATION MODAL HTML
+    /** Returns the donation modal HTML. */
     getDonationModal: function () {
         return `
         <dialog id="donationCard" class="donation-card" closedby="any" onclick="event.stopPropagation()">
@@ -136,7 +149,7 @@ const ComponentGenerator = {
         `;
     },
 
-    // 4. THE NOTICE MODAL HTML
+    /** Returns the notice/announcement modal HTML. */
     getNoticeModal: function () {
         return `
         <dialog id="noticeCard" class="notice-card" closedby="any">
@@ -175,7 +188,10 @@ const ComponentGenerator = {
         `;
     },
 
-    // 5. THE THEME TOGGLE HTML
+    /**
+     * Returns the theme-switcher dropdown HTML (pure CSS radio-button hack).
+     * Provides Light, Dark, and System theme options.
+     */
     getThemeToggle: function () {
 
         return `

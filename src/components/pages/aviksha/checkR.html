@@ -14,28 +14,25 @@
 
   <!-- External Libraries -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <!-- Assuming qrcodejs is used elsewhere, kept for compatibility -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script>
     (function () {
-      // 1. Restore Theme immediately
+      // Restore theme and language before first paint to prevent FOUC
       const savedTheme = localStorage.getItem('theme');
       if (savedTheme === 'dark') {
         document.documentElement.classList.add('dark-theme');
       }
 
-      // 2. Restore Language immediately
       window.savedLang = localStorage.getItem('language') || 'bn';
     })();
   </script>
 
-  <!-- Global Styles (Assumed to contain :root variables) -->
+  <!-- Stylesheets -->
   <link rel="stylesheet" href="../../css/style.css">
   <link rel="stylesheet" href="../../css/navbar.css">
-  <!-- Page Specific Styles (Updated below) -->
   <link rel="stylesheet" href="../../css/results.css">
 
-  <!-- Scripts (Assuming these local paths are correct) -->
+  <!-- Scripts -->
   <script src="../../script/components.js" defer></script>
   <script src="../../script/data.js" defer></script>
   <script src="../../script/utils.js" defer></script>
@@ -44,7 +41,7 @@
 </head>
 
 <body>
-  <!-- Navbar Placeholder -->
+  <!-- Navigation Bar -->
   <nav class="menu">
     <img src="https://raw.githubusercontent.com/t4saha/PBVM-Uluberia-Vigyan-Kendra/main/Logo/pvbm_logo_gold.png"
       alt="Logo" class="nav-logo"
@@ -177,21 +174,19 @@
           return;
         }
 
-        //DISABLE BUTTON & SHOW LOADER
-        searchBtn.disabled = true; // Disable the button
+        searchBtn.disabled = true;
         resultsDiv.removeAttribute('data-translate-key');
         resultsDiv.innerHTML = '<div class="loader"><br></div>';
 
 
         try {
-          // Construct the URL with query parameters
           const finalUrl = `${SCRIPT_URL}?formno=${encodeURIComponent(formno)}&school=${encodeURIComponent(school)}`;
 
-          // Fetch from GAS (Google handles the Redirect/CORS automatically via this method)
+          // Fetch from Google Apps Script (handles Redirect/CORS automatically)
           const response = await fetch(finalUrl);
           const data = await response.json();
 
-          resultsDiv.innerHTML = ""; // Clear loader
+          resultsDiv.innerHTML = "";
 
           if (data.length > 0) {
             const student = data[0];
@@ -240,7 +235,6 @@
           console.error(error);
           resultsDiv.innerHTML = "Error fetching data. Ensure your Script is deployed as 'Anyone'.";
         } finally {
-          // 4. RE-ENABLE BUTTON (Runs on both Success and Error)
           searchBtn.disabled = false;
         }
 
@@ -252,7 +246,6 @@
       const correctionModal = document.getElementById('correctionModal');
       const correctionBtn = document.getElementById('correctionModal');
 
-      // Open the modal
       function openCorrectionForm() {
         const studentName = document.getElementById("sName").textContent;
         const studentClass = document.getElementById("sClass").textContent;
@@ -273,7 +266,7 @@
         var messageDiv = document.getElementById("message");
         var submitBtn = document.getElementById("submitBtn");
 
-        // Helper to fetch the exact translated string from data.js
+        // Look up translated string from data.js
         function getTr(key) {
           var lang = localStorage.getItem('language') || window.savedLang || 'bn';
           if (window.translations && window.translations[lang] && window.translations[lang][key]) {
@@ -282,7 +275,6 @@
           return key;
         }
 
-        // 1. SUBMITTING STATE
         messageDiv.style.color = "var(--primary-color)";
         messageDiv.setAttribute('data-translate-key', 'Submitting_data');
         messageDiv.innerText = getTr('Submitting_data');
@@ -305,12 +297,10 @@
             submitBtn.disabled = false;
 
             if (result.includes("Success")) {
-              // 2. SUCCESS STATE
               messageDiv.style.color = "green";
               messageDiv.setAttribute('data-translate-key', 'submit_success');
               messageDiv.innerText = getTr('submit_success');
             } else {
-              // 3. SERVER ERROR / MISMATCH STATE
               messageDiv.style.color = "red";
               messageDiv.setAttribute('data-translate-key', 'submit_error');
               messageDiv.innerText = getTr('submit_error');
@@ -319,7 +309,6 @@
             if (window.applyTranslations) window.applyTranslations();
           })
           .catch(error => {
-            // 4. NETWORK ERROR STATE
             submitBtn.disabled = false;
             messageDiv.style.color = "red";
             messageDiv.setAttribute('data-translate-key', 'submit_error');

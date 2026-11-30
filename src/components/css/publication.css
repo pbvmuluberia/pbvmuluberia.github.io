@@ -34,8 +34,7 @@
     transition: none !important;
 }
 
-/* ============================================================ */
-/* ------------------------- PUBLICATION SECTION ------------------------- */
+/* Publication Section */
 
 .book-carousel-wrapper {
     position: relative;
@@ -76,7 +75,6 @@
     top: 50%;
     transform: translateY(-50%);
     z-index: var(--z-arrow);
-    /* FIX: Used variable */
     background-color: rgba(var(--surface-color-rgb), 0.9);
     color: var(--text-color-primary);
     border: 1px solid var(--primary-color);
@@ -88,7 +86,6 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    /* FIX: Optimized transition */
     transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
 
@@ -115,12 +112,10 @@
     align-items: center;
     text-align: center;
     background: var(--surface-color);
-    /* FIX: Add border for Dark Mode */
     border: var(--card-border-color);
     padding: 1rem;
     border-radius: var(--border-radius-medium);
     box-shadow: var(--card-shadow);
-    /* FIX: Optimized transition */
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     cursor: pointer;
 
@@ -155,7 +150,6 @@
 
 .book-detail-card {
     background-color: transparent;
-    /* FIX: Add border for Dark Mode */
     border: var(--card-border-color);
     color: var(--text-color-primary);
     padding: var(--space-md);
@@ -163,29 +157,29 @@
     max-width: 90vw;
     max-height: 90vh;
 
-    /* STEP 1: Card is initially only the image size + padding */
+    /* Initial collapsed dimensions (cover image + padding) */
     width: calc(600px + 2 * var(--space-md));
     height: calc(300px + 2 * var(--space-xl));
     position: relative;
 
     overflow-y: hidden;
 
-    /* Reverse animation: shrink width first, then fade out */
+    /* Closing: collapse height first, then fade background */
     transition: background-color 0.2s linear 0.4s,
             height 0.2s ease 0.2s;
 
     &.show {
-        /* Expanded size (Cover + Gap + Text + Padding) */
+        /* Expanded size (cover + gap + text + padding) */
         height: calc(640px + 2 * var(--space-md));
         background-color: var(--surface-color);
-        /* Forward animation: fade in first, then expand width */
+        /* Opening: fade background in first, then expand height */
         transition: background-color 0.2s linear 0s,
             height 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.4s;
 
     }
 }
 
-/* ------------------------- BOOK DETAIL MODAL ------------------------- */
+/* Book Detail Modal */
 
 .book-detail-overlay {
     position: fixed;
@@ -196,7 +190,6 @@
     border: 2px solid var(--card-border-color);
     background-color: rgba(0, 0, 0, 0.7);
     z-index: var(--z-overlay);
-    /* FIX: Used variable */
     display: flex;
     justify-content: center;
     align-items: center;
@@ -260,10 +253,9 @@
     font-size: var(--font-size-p);
     width: 100%;
 
-    /* SEQUENCE STEP 3: Buttons initial hidden state */
+    /* Initially hidden; reveals after the card expands */
     opacity: 0;
     transform: translateY(20px);
-    /* Reverse animation: Fast fade out on close */
     transition: opacity 0.1s ease 0s, transform 0.2s ease 0s;
 }
 
@@ -281,10 +273,9 @@
     justify-content: flex-end;
     margin-top: 1.5rem;
 
-    /* SEQUENCE STEP 3: Buttons initial hidden state */
+    /* Initially hidden; reveals after the description */
     opacity: 0;
     transform: translateY(20px);
-    /* Reverse animation: Fast fade out on close */
     transition: opacity 0.1s ease 0s, transform 0.2s ease 0s;
 }
 
@@ -316,7 +307,7 @@
         &.show {
             width: calc(600px + 2 * var(--space-md));
             background-color: var(--surface-color);
-            /* Forward animation: fade in first, then expand width */
+            /* Opening: fade background in first, then expand width */
             transition: background-color 0.2s ease 0s,
                 width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.4s;
         }
@@ -347,7 +338,6 @@
     font-weight: var(--font-weight-heavy);
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
     z-index: var(--z-badge);
-    /* FIX: Used variable */
     pointer-events: none;
     align-self: center;
 }
@@ -361,7 +351,6 @@
     font-weight: var(--font-weight-heavy);
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
     z-index: var(--z-badge);
-    /* FIX: Used variable */
     pointer-events: none;
     align-self: center;
 }
@@ -394,10 +383,8 @@
     border-radius: 12px;
     background-color: var(--primary-color);
     color: var(--surface-color);
-    /* FIX: Use surface color (light) on primary */
     font-weight: var(--font-weight-heavy);
     font-size: 1rem;
-    /* FIX: Optimized transition */
     transition: transform 0.3s, background-color 0.3s, box-shadow 0.3s, filter 0.3s;
     box-shadow: 0 4px 10px rgba(var(--primary-color-rgb), 0.5);
     display: flex;

@@ -34,10 +34,10 @@ summary {
 }
 
 .details[open]::details-content {
-    /* Fallback for browsers that don't support calc-size() function */
+    /* Fallback for browsers without calc-size() support */
     block-size: auto;
 
-    /* calc-size() function allows transition to height: auto; */
+    /* Transition to intrinsic height using calc-size() */
     block-size: calc-size(auto, size);
     padding: 3%;
 

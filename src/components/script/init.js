@@ -1,12 +1,13 @@
-// init.js
-
 /**
- * --- Initialization and Event Listeners ---
+ * init.js
+ * Bootstraps the application: injects shared components, applies theme and
+ * language, pre-caches publication data, and sets up global event listeners.
  */
 
 "use strict";
 
-// Helper function to restore theme early (though the inline script in HTML handles the critical FOUC prevention)
+// Applies the saved theme early to prevent flash of unstyled content (FOUC).
+// Note: the inline script in each HTML file also does this for the very first paint.
 function init() {
     const savedTheme = localStorage.getItem('theme') || 'system';
     if (savedTheme === 'system') {
@@ -18,56 +19,55 @@ function init() {
 
 init();
 
-// Cross-Tab Synchronization Listener
+// Synchronizes theme and language changes made in other browser tabs
 window.addEventListener('storage', (e) => {
     if (e.key === 'theme') {
         const newTheme = e.newValue || 'system';
         if (e.newValue === 'system') document.documentElement.removeAttribute('data-theme');
         else document.documentElement.setAttribute('data-theme', newTheme);
     }
-    // Sync the radio button UI in the background tab too
+    // Sync the radio button UI in the background tab
     const radio = document.getElementById(newTheme);
     if (radio) radio.checked = true;
 
     if (e.key === 'language') {
-        // switchVisuals is available via window (from utils.js)
         window.switchVisuals(e.newValue);
     }
 });
 
 
 async function loadDataAndInit() {
-    // Use global state
+    // Guard against double initialization
     if (window.isInitialized) return;
     window.isInitialized = true;
 
     const pageId = document.body.id || 'home';
 
-    // 1. Inject Navbar
+    // Step 1: Inject the navbar
     const navbarContainer = document.getElementById('navbar-placeholder');
     if (navbarContainer && typeof ComponentGenerator !== 'undefined' && typeof ComponentGenerator.getNavbar === 'function') {
         navbarContainer.innerHTML = ComponentGenerator.getNavbar(pageId);
     }
 
-    // 2. Inject Donation Modal
+    // Step 2: Inject the donation modal
     const donationContainer = document.getElementById('donation-modal-placeholder');
     if (donationContainer && typeof ComponentGenerator !== 'undefined' && typeof ComponentGenerator.getDonationModal === 'function') {
         donationContainer.innerHTML = ComponentGenerator.getDonationModal();
     }
 
-    // 3. Inject Notice Modal
+    // Step 3: Inject the notice modal
     const noticeContainer = document.getElementById('notice-modal-placeholder');
     if (noticeContainer && typeof ComponentGenerator !== 'undefined' && typeof ComponentGenerator.getNoticeModal === 'function') {
         noticeContainer.innerHTML = ComponentGenerator.getNoticeModal();
     }
 
-    // 4. Inject Theme Toggle
+    // Step 4a: Inject the theme toggle
     const themeContainer = document.getElementById('theme-placeholder');
     if (themeContainer && typeof ComponentGenerator !== 'undefined' && typeof ComponentGenerator.getThemeToggle === 'function') {
         themeContainer.innerHTML = ComponentGenerator.getThemeToggle();
     }
 
-    // 4. Inject School List
+    // Step 4b: Inject the school dropdown list (aviksha pages)
     const schoolContainer = document.getElementById('schoolList');
 
     if (schoolContainer && typeof ComponentGenerator !== 'undefined' && typeof ComponentGenerator.getSchoolList === 'function') {
@@ -81,7 +81,7 @@ async function loadDataAndInit() {
         activeThemeRadio.checked = true;
     }
 
-    // 5. Inject Hero/Carousel
+    // Step 5: Inject the hero/banner section
     const heroContainer = document.getElementById('hero-placeholder');
     if (heroContainer && typeof ComponentGenerator !== 'undefined' && typeof ComponentGenerator.getHero === 'function') {
 
@@ -94,33 +94,31 @@ async function loadDataAndInit() {
         heroContainer.innerHTML = ComponentGenerator.getHero(titleKey, descKey, btnKey, bgImage);
     }
 
-    // 6. Apply Initial Language and Translations (FIX: Moved up to show visuals immediately)
-    // This resolves the issue by activating the correct language visuals *before* network calls.
+    // Step 6: Apply language and translations immediately, before any network calls,
+    // so the correct language is visible as soon as components are mounted.
     window.switchVisuals(window.savedLang);
 
-    // 7. Load Publication Data (if on publications page, or pre-cache both languages) (Original Step 5)
+    // Step 7: Load publication data for the current language.
     if (pageId === 'publications') {
-        // The publications page needs data loaded immediately. This awaits the network response.
+        // Publications page renders content eagerly — await the network response.
         await window.generatePublicationsContent(window.savedLang);
     } else if (!window.bookData || Object.keys(window.bookData).length === 0) {
-        // Pre-cache primary language data only if not already loaded (e.g., from an inline script)
+        // Other pages pre-cache the primary language data in the background.
         try {
             const url = (window.savedLang === 'bn') ? window.JSON_URL_BN : window.JSON_URL_EN;
             window.bookData[window.savedLang] = await fetch(url).then(response => response.json());
         } catch (e) { console.error("Failed to load primary data on non-publications page:", e); }
     }
 
-    // 8. Initialize Gallery Dots if they exist (only for publications) (Original Step 7)
+    // Step 8: Initialize carousel dot indicators on the publications page.
     if (document.body.id === 'publications' && document.querySelector('.book-covers-container')) {
         window.setupGalleryDots('book-covers-carousel-1');
     }
     window.switchVisuals(window.savedLang);
 
-    // 9. Load data for the *other* language (for fast switching) (Original Step 8)
+    // Step 9: Pre-fetch the alternate language data for fast language switching.
     try {
-        // Use global constant JSON_URL_EN
         const url = (window.savedLang === 'bn') ? window.JSON_URL_EN : window.JSON_URL_BN;
-        // Store in global data
         window.bookData[(window.savedLang === 'bn' ? 'en' : 'bn')] = await fetch(url).then(response => response.json());
     } catch (e) {
         console.error("Failed to load secondary language data:", e);
@@ -128,34 +126,33 @@ async function loadDataAndInit() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    // Attach scroll listener
+    // Show/hide the scroll-to-top button and install button based on scroll position
     window.addEventListener('scroll', () => {
         const scrollToTopBtn = document.getElementById('scrollToTopBtn');
         const installBtn = document.getElementById('installBtn');
         const shouldShowScrollTop = window.scrollY > 300;
         const dontShowInstallBtn = window.scrollY > 100;
 
-        // Toggle Scroll to Top Button
         if (scrollToTopBtn) {
             scrollToTopBtn.classList.toggle('show', shouldShowScrollTop);
         }
 
-        // Toggle Install Button: Hide it when scrolling down (when scroll-to-top is shown)
+        // Hide the install button when the user starts scrolling
         if (installBtn) {
             installBtn.classList.toggle('hide-on-scroll', dontShowInstallBtn);
         }
     });
 
-    // loadDataAndInit must be called after other files load
     loadDataAndInit();
 
-    // Show notice popup (double call structure preserved from original file)
+    // Show the notice popup with a slight delay so components are ready
     setTimeout(() => {
         window.showNoticePopup();
     }, 500);
 
     window.showNoticePopup();
 
+    // Close the mobile menu on any outside click
     document.addEventListener('click', (event) => {
         const navLinks = document.getElementById('navLinks');
         const hamburgerBtn = document.getElementById('hamburgerBtn');
@@ -165,7 +162,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const isClickInsideMenu = navLinks && navLinks.contains(event.target);
         const isClickOnButton = hamburgerBtn && hamburgerBtn.contains(event.target);
 
-        // Close menu if open and click is outside the menu and not on the button
         if (isOpen && !isClickInsideMenu && !isClickOnButton) {
             window.toggleMenu(false);
         }

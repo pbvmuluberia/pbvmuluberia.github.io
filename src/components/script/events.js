@@ -1,7 +1,7 @@
 /**
  * events.js
- * Handles fetching data from Google Apps Script and implementing Bi-Directional Pagination.
- * Updated to support real-time translation for status messages.
+ * Fetches blog posts from Google Apps Script and renders them with
+ * bi-directional pagination. Supports real-time bilingual translation.
  */
 
 const CONFIG = {
@@ -17,15 +17,16 @@ let fetchedPosts = [];
 let totalDataRows = 0;
 
 /**
- * Helper to get the current active language.
- * Prioritizes window state, then localStorage, then defaults to Bengali.
+ * Returns the current active language.
+ * Prioritizes in-memory window state, then localStorage, then falls back to Bengali.
  */
 function getCurrentLang() {
     return window.savedLang || localStorage.getItem('language') || 'bn';
 }
 
 /**
- * Helper to get a translated string by key.
+ * Returns a translated string for the given key.
+ * @param {string} key - Translation key defined in data.js.
  */
 function getT(key) {
     const lang = getCurrentLang();
@@ -33,15 +34,16 @@ function getT(key) {
 }
 
 /**
- * Returns HTML containing BOTH languages wrapped in the correct classes.
- * This allows the language switcher to hide/show the correct text instantly
- * without needing a page refresh.
+ * Returns HTML wrapping both English and Bengali translations for a key.
+ * The language switcher toggles visibility via CSS classes, so no page reload
+ * is needed when the user changes language.
+ * @param {string} key - Translation key defined in data.js.
  */
 function getDualLangHTML(key) {
     const enText = window.translations['en'][key] || key;
     const bnText = window.translations['bn'][key] || key;
 
-    // Determine which one should be visible right now
+    // Determine which language span is visible now
     const currentLang = getCurrentLang();
     const enActive = currentLang === 'en' ? 'active' : '';
     const bnActive = currentLang === 'bn' ? 'active' : '';
@@ -52,12 +54,13 @@ function getDualLangHTML(key) {
     `;
 }
 
-// 1. Fetch Data
+// --- Data Fetching ---
+
+/** Fetches a page of blog posts from the Google Apps Script backend. */
 async function fetchBlogData(tag, anchorRow, direction) {
     const container = document.getElementById('blog-posts-container');
     if (!container) return;
 
-    // Show translated loading state
     container.innerHTML = `<p>${getDualLangHTML('loading_blog_posts')}</p>`;
 
     const separator = CONFIG.scriptUrl.includes('?') ? '&' : '?';
@@ -76,7 +79,6 @@ async function fetchBlogData(tag, anchorRow, direction) {
         fetchedPosts = results;
 
         if (!Array.isArray(fetchedPosts) || fetchedPosts.length === 0) {
-            // Show translated 'no more posts' message
             container.innerHTML = `<p>${getDualLangHTML('no_more_posts')}</p>`;
             const isAtStart = (anchorRow === 0 && direction === 0);
             updateButtons(!isAtStart, false, totalDataRows);
@@ -87,14 +89,14 @@ async function fetchBlogData(tag, anchorRow, direction) {
         renderPosts();
     } catch (error) {
         console.error('Error fetching blog data:', error);
-        // Show translated error message
         container.innerHTML = `<p>${getDualLangHTML('pub_error_loading')}</p>`;
         updateButtons(false, false, totalDataRows);
     }
 }
 
 /**
- * Maps the flat key-value pairs from Google Sheets to the nested structure.
+ * Maps flat Google Sheets row data to the structured blog post format.
+ * @param {Object} row - Raw row object from the API response.
  */
 function mapSheetDataToBlogFormat(row) {
     return {
@@ -118,16 +120,16 @@ function mapSheetDataToBlogFormat(row) {
     };
 }
 
-// 2. Create HTML Template
+// --- Card Rendering ---
+
+/** Builds the card HTML for a single blog post. */
 function createCardHTML(post) {
     const mappedPost = mapSheetDataToBlogFormat(post);
-    // Use the helper to get both languages for the button
     const readMoreHTML = getDualLangHTML('btn_read_more');
 
-    // 1. Create a variable to hold the button HTML
+    // Only render the Read More button when a link URL is provided
     let buttonHTML = '';
 
-    // 2. Check if alt exists and is not an empty string
     if (mappedPost.alt && mappedPost.alt.trim() !== "") {
         buttonHTML = `
             <div class="row">
@@ -164,7 +166,9 @@ function createCardHTML(post) {
     `;
 }
 
-// 3. Render Posts
+// --- Post Rendering ---
+
+/** Renders all fetched posts into the blog container and re-applies language state. */
 function renderPosts() {
     const container = document.getElementById('blog-posts-container');
     if (!container || fetchedPosts.length === 0) return;
@@ -172,7 +176,7 @@ function renderPosts() {
     container.innerHTML = fetchedPosts.map(createCardHTML).join('');
 
 
-    // Re-apply language visibility after rendering
+    // Re-apply language visibility after inserting new DOM nodes
     if (typeof window.switchVisuals === 'function') {
         window.switchVisuals(getCurrentLang());
     }
@@ -180,7 +184,9 @@ function renderPosts() {
     checkPaginationStatus();
 }
 
-// 4. Pagination Helpers
+// --- Pagination ---
+
+/** Checks whether prev/next pages exist and updates button states accordingly. */
 async function checkPaginationStatus() {
     if (fetchedPosts.length === 0) {
         updateButtons(false, false, totalDataRows);
@@ -232,7 +238,8 @@ function scrollToTop() {
     if (container) container.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-// 5. Initialization
+// --- Initialization ---
+
 document.addEventListener('DOMContentLoaded', () => {
     if (document.getElementById('blog-posts-container')) {
         let initialTag = localStorage.getItem(TAG_STORAGE_KEY) || '';

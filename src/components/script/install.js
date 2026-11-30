@@ -1,39 +1,39 @@
+/**
+ * install.js
+ * Handles the Progressive Web App (PWA) install prompt lifecycle:
+ * showing the install button, triggering the native prompt, and
+ * hiding the button once the app is installed.
+ */
+
 document.addEventListener('DOMContentLoaded', () => {
     let deferredPrompt;
     const installBtn = document.getElementById('installBtn');
 
-    // 1. Listen for the 'beforeinstallprompt' event
+    // Intercept the browser's install prompt so we can trigger it from our own button
     window.addEventListener('beforeinstallprompt', (e) => {
-        // Prevent the mini-infobar from appearing on mobile
         e.preventDefault();
-        // Stash the event so it can be triggered later.
         deferredPrompt = e;
-        // Update UI notify the user they can install the PWA
-        // Check if button exists to avoid errors
         if (installBtn) {
-            installBtn.style.display = 'flex'; // Using flex to keep the icon aligned
+            installBtn.style.display = 'flex'; // flex keeps the icon aligned
         }
     });
 
-    // 2. Handle the click event
+    // Show the native install prompt when the user clicks our button
     if (installBtn) {
         installBtn.addEventListener('click', async () => {
             if (deferredPrompt) {
-                // Show the install prompt
                 deferredPrompt.prompt();
-                // Wait for the user to respond to the prompt
                 const { outcome } = await deferredPrompt.userChoice;
                 console.log(`User response to the install prompt: ${outcome}`);
-                
-                // We've used the prompt, and can't use it again, throw it away
+
+                // The prompt can only be used once — discard it and hide the button
                 deferredPrompt = null;
-                // Hide the button
                 installBtn.style.display = 'none';
             }
         });
     }
 
-    // 3. Hide button if app is already installed
+    // Hide the button if the app was already installed (e.g., via the browser UI)
     window.addEventListener('appinstalled', () => {
         if (installBtn) {
             installBtn.style.display = 'none';

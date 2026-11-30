@@ -1,26 +1,19 @@
-/* ceremony.css - Specific styles for the ceremony page (Nested) */
-/* Adapted to match Gruvbox-inspired theme from style.css */
+/* rank.css - Rank results page cards, podium styles, and View Transition image modal */
 :root {
     --gold: linear-gradient(145deg, hsla(52, 100%, 50%, 0.3), hsla(43, 100%, 50%, 0.3));
     --silver: linear-gradient(145deg, hsla(0, 0%, 88%, 0.3), hsla(0, 0%, 74%, 0.3));
     --bronze: linear-gradient(145deg, hsla(30, 61%, 50%, 0.3), hsla(19, 56%, 40%, 0.3));
 }
 
-/* Container overrides */
 .rank-container {
     max-width: 1200px;
     margin: 0 auto;
-    /* Use standardized variables */
     padding: var(--space-md);
-    /* Calculate top padding based on nav height */
-
     font-family: var(--font-body);
 
-    /* Header Styles */
     .rank-header {
         text-align: center;
         margin-bottom: var(--space-xl);
-        /* 40px */
         color: var(--text-color-primary);
 
         h1 {
@@ -36,27 +29,23 @@
     }
 }
 
-/* Shared Section Heading */
 .rank-heading {
     font-family: var(--font-heading);
     text-align: center;
     margin: var(--space-xl) 0 var(--space-lg);
-    /* 40px 0 30px */
     font-size: var(--font-size-h2);
     color: var(--primary-color);
     position: relative;
     padding-bottom: var(--space-sm);
 }
 
-/* Dignitaries Grid */
+/* Rank Cards Grid */
 .rank-grid {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-xl);
-    /* 30px */
     justify-content: center;
     margin-bottom: var(--space-2xl);
-    /* 50px */
 
     li::marker {
         content: "";
@@ -71,7 +60,6 @@
         width: 100%;
         gap: 0;
         min-width: 160px;
-        /* 30px */
         text-align: center;
         position: relative;
         box-shadow: var(--card-shadow);
@@ -89,9 +77,7 @@
             transform: translateX(-50%);
             background: var(--primary-color);
             color: var(--surface-color);
-            /* Light text on primary bg */
             padding: var(--space-xs) var(--space-sm);
-            /* 5px 10px */
             border-radius: var(--border-radius-medium);
             font-size: calc(var(--font-size-p)*0.8);
             font-weight: var(--font-weight-heavy);
@@ -112,7 +98,6 @@
             font-family: var(--font-heading);
             font-size: var(--font-size-h3);
             margin: var(--space-sm) 0 var(--space-xs);
-            /* 10px 0 5px */
             color: var(--text-color-primary);
 
             .hide-rank {
@@ -125,7 +110,6 @@
             font-size: var(--font-size-p);
             font-weight: var(--font-weight-normal);
             margin: var(--space-sm) 0 var(--space-xs);
-            /* 10px 0 5px */
             color: var(--text-color-primary);
         }
 
@@ -138,14 +122,11 @@
     margin-bottom: var(--space-xs);
 }
 
-/* HTML: <div class="ribbon">Your text content</div> */
+/* Ribbon Badge */
 .ribbon {
     --s: 1.8em;
-    /* the ribbon size */
     --d: .8em;
-    /* the depth */
     --c: .8em;
-    /* the cutout part */
 
     padding: var(--d) calc(var(--s) + .5em) 0;
     line-height: 1.8;
@@ -156,7 +137,6 @@
             hsla(0, 0%, 0%, 0.267) 62.5%, hsla(0, 0%, 0%, 0) 0 87.5%, hsla(0, 0%, 0%, 0.533) 0) 100%/50% 100% no-repeat;
     clip-path: polygon(0 0, calc(var(--s) + var(--d)) 0, calc(var(--s) + var(--d)) var(--d), calc(100% - var(--s) - var(--d)) var(--d), calc(100% - var(--s) - var(--d)) 0, 100% 0, calc(100% - var(--c)) calc(50% - var(--d)/2), 100% calc(100% - var(--d)), calc(100% - var(--s)) calc(100% - var(--d)), calc(100% - var(--s)) 100%, var(--s) 100%, var(--s) calc(100% - var(--d)), 0 calc(100% - var(--d)), var(--c) calc(50% - var(--d)/2));
     background-color: var(--primary-color);
-    /* the main color */
     font-size: var(--font-size-p);
     font-weight: bold;
     color: var(--surface-color);
@@ -233,7 +213,7 @@
     justify-content: center;
 }
 
-/* --- View Transition Image Modal Styles --- */
+/* View Transition Image Modal */
 
 :root:has(dialog:open)::view-transition-old(root),
 :root:has(dialog:open)::view-transition-new(root),
@@ -242,25 +222,21 @@
     animation: none !important;
 }
 
-/* Links the clicked image and the modal image for the transition */
 .expanding-image {
     view-transition-name: active-image;
 }
 
-
-/* Defines the speed and curve of the animation */
 ::view-transition-group(active-image) {
     animation-duration: 0.35s;
     animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-/* Prevents color flashing during the transition */
+/* Prevent color flashing during the transition */
 ::view-transition-old(active-image),
 ::view-transition-new(active-image) {
     mix-blend-mode: normal;
 }
 
-/* Modal and Image styling */
 #modal {
     padding: 0;
     border: none;
@@ -278,10 +254,8 @@
     background-color: rgba(0, 0, 0, 0.8);
     backdrop-filter: blur(2px);
     animation: blur-in 100ms forwards;
-    /* Important */
 }
 
-/* Let's define an animation: */
 @keyframes blur-in {
     from {
         backdrop-filter: blur(0px);
@@ -299,7 +273,6 @@
     max-height: 90vh;
     object-fit: contain;
     cursor: zoom-out;
-    /* Changes cursor to indicate closing */
     display: block;
     border-radius: var(--border-radius-medium);
 }

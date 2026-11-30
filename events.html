@@ -14,15 +14,12 @@
     <title>Home - Paschim Banga Vigyan Mancha</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-    <!-- Note: Assuming these paths are correct in your environment -->
     <link rel="stylesheet" href="./src/components/css/style.css">
     <link rel="stylesheet" href="/src/components/css/events.css">
     <link rel="stylesheet" href="/src/components/css/navbar.css">
     <link rel="stylesheet" href="/src/components/css/donationModal.css">
 
-    <!-- New blog.js file for the pagination logic -->
     <script src="./src/components/script/events.js"></script>
-    <!-- Existing scripts -->
     <script src="./src/components/script/components.js"></script>
     <script src="./src/components/script/data.js"></script>
     <script src="./src/components/script/utils.js"></script>
@@ -44,13 +41,12 @@
     </style>
     <script>
         (function () {
-            // 1. Restore Theme immediately
+            // Restore theme and language before first paint to prevent FOUC
             const savedTheme = localStorage.getItem('theme');
             if (savedTheme === 'dark') {
                 document.documentElement.classList.add('dark-theme');
             }
 
-            // 2. Restore Language immediately
             window.savedLang = localStorage.getItem('language') || 'bn';
         })();
     </script>
@@ -75,21 +71,19 @@
                 <div class="row">
                     <div class="col-main">
 
-                        <!-- BLOG POSTS WILL BE INJECTED HERE -->
+                        <!-- Blog posts injected by events.js -->
                         <div id="blog-posts-container">
                             <p data-translate-key="Loading blog posts...">Loading blog posts...</p>
                         </div>
 
-                        <!-- Pagination Controls (Previous / Next) -->
+                        <!-- Pagination Controls -->
                         <div class="row">
                             <div class="col-main" style="margin-bottom: var(--space-sm);">
 
-                                <!-- Previous Button -->
                                 <button id="btn-prev" data-translate-key="previous_button" class="action-btn disabled">
                                     <b>« PREVIOUS</b>
                                 </button>
 
-                                <!-- Next Button -->
                                 <button id="btn-next" data-translate-key="next_button" class="action-btn">
                                     <b>NEXT »</b>
                                 </button>
@@ -97,7 +91,7 @@
                         </div>
                     </div>
 
-                    <!-- Sidebar Content (Remains Static) -->
+                    <!-- Static Sidebar -->
                     <div class="col-sidebar">
                         <div class="card-simple">
                             <div class="padding-container">

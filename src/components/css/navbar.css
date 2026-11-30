@@ -51,10 +51,10 @@
     }
 }
 
-/* ------------------------- TAB STYLING START ------------------------- */
+/* Navigation Bar */
 
 nav.menu {
-    /* MOBILE DEFAULT: Fixed at Bottom */
+    /* Mobile: fixed at the bottom */
     position: fixed;
     bottom: 0;
     top: auto;
@@ -68,7 +68,7 @@ nav.menu {
     background-color: hsl(from var(--surface-color-alt) h s l / 0.9);
     border: 2px solid var(--primary-color);
 
-    /* Shadow upwards for bottom nav to separate from content */
+    /* Upward shadow to separate bottom nav from page content */
     box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.1);
 
     display: flex;
@@ -81,7 +81,7 @@ nav.menu {
 }
 
 nav.menu.nav-hidden {
-    /* Mobile: Slides down relative to its fixed bottom position */
+    /* Mobile: slide down off-screen when hidden */
     transform: translate(-50%, 150%);
     opacity: 0;
     pointer-events: none;
@@ -134,17 +134,14 @@ nav.menu.nav-hidden {
     flex-direction: column;
     position: absolute;
 
-    /* MOBILE: Position above the navbar */
+    /* Mobile: anchor dropdown menu above the bottom navbar */
     top: auto;
     bottom: 100%;
-    /* Anchors to the top of the bottom-nav */
     left: 0;
     width: 100%;
     margin-bottom: var(--space-sm);
 
     background-color: var(--surface-color);
-
-    /* Shadow upwards for the menu */
     box-shadow: 0 0 6px rgba(0, 0, 0, 0.15);
 
     padding: var(--space-md) 2.5%;
@@ -156,8 +153,6 @@ nav.menu.nav-hidden {
     transition: all 0.3s ease-in-out;
 
     border: 2px solid var(--primary-color);
-
-    /* Optional rounded corners for the top of the menu */
     border-radius: var(--border-radius-medium);
 
     &.open {
@@ -200,19 +195,17 @@ nav.menu.nav-hidden {
     display: none;
 }
 
-/*new theme*/
+/* Theme Switcher (CSS-only checkbox/radio toggle) */
 
 .theme-container {
     position: relative;
     display: inline-block;
 }
 
-/* The JS-free Toggle Hack */
 #menu-toggle {
     display: none;
 }
 
-/* Label acting as the Button Trigger */
 .theme-btn-label {
     anchor-name: --theme-toggle-position;
 
@@ -235,7 +228,6 @@ nav.menu.nav-hidden {
     }
 }
 
-/* Dropdown Menu State (hidden by default) */
 .dropdown-menu {
     position-anchor: --theme-toggle-position;
 
@@ -260,13 +252,12 @@ nav.menu.nav-hidden {
     padding: var(--space-xs);
 }
 
-/* When Checkbox is checked, show the menu */
 #menu-toggle:checked~.dropdown-menu {
     opacity: 1;
     visibility: visible;
 }
 
-/* Close overlay (Invisible layer to close menu when clicking elsewhere) */
+/* Invisible backdrop to close menu on outside click */
 .menu-overlay {
     position: fixed;
     top: 0;
@@ -286,12 +277,11 @@ nav.menu.nav-hidden {
     display: none;
 }
 
-/* UI: Update the button icon based on selection using CSS only */
+/* Update trigger icon based on selected theme radio */
 .selected-icon::before {
     content: '🎴';
 }
 
-/* Default */
 #light:checked~.theme-btn-label .selected-icon::before {
     content: '☀️';
 }
@@ -304,7 +294,6 @@ nav.menu.nav-hidden {
     content: '🎴';
 }
 
-/* Menu Options */
 .option-item {
     display: flex;
     align-items: center;
@@ -335,7 +324,7 @@ nav.menu.nav-hidden {
 }
 
 
-/* Landscape/Desktop */
+/* Desktop Layout */
 @media (min-width: 980px) {
 
     #navbar-placeholder {
@@ -347,7 +336,7 @@ nav.menu.nav-hidden {
     }
 
     nav.menu {
-        /* DESKTOP: Sticky at Top */
+        /* Desktop: sticky at the top */
         position: sticky;
         top: 0;
         bottom: auto;
@@ -357,13 +346,11 @@ nav.menu.nav-hidden {
         margin: 0;
         border-radius: 0;
         background-color: var(--nav-menu-color);
-        /* Unset bottom */
         border: none;
-        /* Standard downward shadow */
     }
 
     nav.menu.nav-hidden {
-        /* Desktop: Slides up relative to its sticky top position */
+        /* Desktop: slide up off-screen when hidden */
         transform: translateY(-100%);
     }
 
@@ -380,7 +367,6 @@ nav.menu.nav-hidden {
     .nav-links {
         display: flex !important;
         position: static;
-        /* Reset absolute positioning */
         flex-direction: row;
         flex-grow: 1;
         justify-content: center;

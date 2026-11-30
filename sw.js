@@ -1,9 +1,18 @@
+<<<<<<< HEAD
 const CACHE_NAME = 'pbvm-ulb-v45';
+=======
+/**
+ * Service Worker
+ * Provides offline caching for application shell, static assets, and third-party libraries.
+ */
+
+const CACHE_NAME = 'pbvm-ulb-v44';
+>>>>>>> 0538b13 (refactor: clean up comments and improve code documentation across html, css, and js files)
 const ASSETS_TO_CACHE = [
     './',
     './index.html',
     './manifest.json',
-    // CSS
+    // Stylesheets
     './src/components/css/style.css',
     './src/components/css/navbar.css',
     './src/components/css/noticeModal.css',
@@ -14,7 +23,7 @@ const ASSETS_TO_CACHE = [
     './src/components/css/publication.css',
     './src/components/css/results.css',
 
-    // JS
+    // Scripts
     './src/components/script/components.js',
     './src/components/script/install.js',
     './src/components/script/events.js',
@@ -23,34 +32,33 @@ const ASSETS_TO_CACHE = [
     './src/components/script/utils.js',
     './src/components/script/modal.js',
     './src/components/script/init.js',
-    // External (Optional: You might want to download these for true offline capability)
+    // External CDN assets
     'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css',
     'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js'
 ];
 
-// Install Event: Cache files
+// Cache core assets on install
 self.addEventListener('install', (event) => {
     event.waitUntil(
         caches.open(CACHE_NAME)
             .then((cache) => {
-                console.log('[Service Worker] Caching all: app shell and content');
+                console.log('[Service Worker] Caching app shell and content');
                 return cache.addAll(ASSETS_TO_CACHE);
             })
     );
 });
 
-// Fetch Event: Serve from Cache, then Network
+// Serve cached response if available, falling back to network
 self.addEventListener('fetch', (event) => {
     event.respondWith(
         caches.match(event.request)
             .then((response) => {
-                // Return cache hit or fetch from network
                 return response || fetch(event.request);
             })
     );
 });
 
-// Activate Event: Cleanup old caches
+// Remove outdated caches on activation
 self.addEventListener('activate', (event) => {
     event.waitUntil(
         caches.keys().then((cacheNames) => {

@@ -1,7 +1,7 @@
-// publications.js
-
 /**
-- --- Publication/Book Management ---
+ * publications.js
+ * Renders book and magazine carousels, manages the book detail overlay,
+ * and handles view transitions for the cover image morph animation.
  */
 
 "use strict";
@@ -14,7 +14,7 @@ function generateBookCardsHtml(bookArray, containerId = 'book-covers-carousel-1'
         const fallbackUrl = `https://placehold.co/150x225/d79921/3c3836?text=Book+Cover`;
         const badgeHtml = book.isMagazine ? '<span class="magazine-badge">MAGAZINE</span>' : book.isQBank ? '<span class="qbank-badge">Question Bank</span>' : '';
 
-        // stringToHslColor is available via window (from utils.js)
+        // stringToHslColor is available on window (from utils.js)
         const borderColor = window.stringToHslColor(book.title, 70, 40);
 
         cardsHtml += `<div class="book-card" style="--card-border-color: ${borderColor}; border: 2px solid var(--card-border-color);" onclick="window.showBookDetails(this)" data-book-json="${bookJsonString}">${badgeHtml}<img src="${book.url}" alt="Cover of ${book.title}" onerror="this.onerror=null;this.src='${fallbackUrl}';"><h3>${book.title}</h3></div>`;
@@ -26,16 +26,16 @@ function generatePublicationsContent(bookArray) {
     const lang = window.getLang();
     const langDict = window.translations[lang];
 
-    // Group 1: Magazines and Question Banks together in carousel-1
+    // Group 1: Magazines and Question Banks → carousel-1
     const magazinesAndQBanks = bookArray.filter(book => book.isMagazine || book.isQBank);
 
-    // Group 2: All other books in carousel-2
+    // Group 2: All other books → carousel-2
     const otherBooks = bookArray.filter(book => !book.isMagazine && !book.isQBank);
 
     const hasMagazines = magazinesAndQBanks.some(book => book.isMagazine);
     let subscribeButtonHtml = hasMagazines ? `<div class="subscribe-button-container"><p class="subscribe-text">${langDict.pub_subscribe_prompt}</p><button class="subscribe-button" onclick="window.showSubscriptionMessage('msg_subscription')"><i class="fa-solid fa-bell"></i> ${langDict.pub_subscribe_btn}</button></div>` : '';
 
-    // Generate carousels based on the new grouping
+    // Build carousels for each group
     const magAndQBankCarouselHtml = magazinesAndQBanks.length > 0 ? generateBookCardsHtml(magazinesAndQBanks, 'book-covers-carousel-1') : '';
     const otherBooksCarouselHtml = otherBooks.length > 0 ? generateBookCardsHtml(otherBooks, 'book-covers-carousel-2') : '';
 
@@ -59,7 +59,7 @@ function scrollCarousel(containerId, direction) {
     container.scrollLeft += direction === 'left' ? -scrollAmount : scrollAmount;
 }
 
-// Update Publications Content logic
+// Fetches (or reuses cached) book data for the given language and renders the content.
 async function updatePublicationsContent(lang) {
     const contentBody = document.getElementById('content-body');
     if (!contentBody) return;
@@ -81,12 +81,12 @@ async function updatePublicationsContent(lang) {
     }
     contentBody.innerHTML = htmlContent;
 
-    // Enable mouse wheel scroll for both carousels
+    // Enable horizontal mouse-wheel scrolling on both carousels
     window.enableMouseWheelScroll('book-covers-carousel-1');
     window.enableMouseWheelScroll('book-covers-carousel-2');
 }
 
-// Tracks the card <img> that has view-transition-name so we can clean it up
+// Tracks the last book card <img> that held a view-transition-name so it can be cleaned up
 let _lastTransitionCardImg = null;
 
 function _clearBookCardTransitionName() {
@@ -132,25 +132,23 @@ function showBookDetails(cardElement) {
     if (document.startViewTransition && cardImg) {
         _clearBookCardTransitionName();
 
-        // ── OLD STATE: name on card img BEFORE startViewTransition ──────────
+        // Assign view-transition-name to the card image before capturing the old state
         cardImg.style.viewTransitionName = 'book-cover-hero';
         _lastTransitionCardImg = cardImg;
 
         const container = cardImg.closest('.book-covers-container');
         const card = cardImg.closest('.book-card');
 
-        // Function to run the view transition once ready
         const startTransitionWhenReady = () => {
-            // Updated to match your CSS class: 'nav-hidden'
             document.querySelector('.menu')?.classList.add('nav-hidden');
 
             const transition = document.startViewTransition(() => {
-                // ── NEW STATE: transfer name to modal img ───────────────────────
+                // Transfer view-transition-name to the modal cover image for the new state
                 cardImg.style.viewTransitionName = '';
                 detailCoverImg.style.viewTransitionName = 'book-cover-hero';
                 detailCoverImg.src = book.url;
 
-                // Show overlay (backdrop). Card expand plays AFTER view transition.
+                // Show backdrop; card expand animation plays after the cover morph finishes
                 overlay?.classList.add('show', 'vt-active');
                 document.body.style.overflow = 'hidden';
             });
@@ -158,7 +156,7 @@ function showBookDetails(cardElement) {
             transition.finished.finally(() => {
                 overlay?.classList.remove('vt-active');
                 detailCard?.classList.remove('vt-active');
-                // ▶ Trigger height/width expand animation NOW, after cover has landed.
+                // Expand card height/width now that the cover has landed
                 detailCard?.classList.add('show');
             });
         };
@@ -168,11 +166,9 @@ function showBookDetails(cardElement) {
                 - (container.clientWidth / 2)
                 + (card.offsetWidth / 2);
 
-            // If we are already at the target position, start immediately!
             if (Math.abs(container.scrollLeft - targetLeft) < 1) {
                 startTransitionWhenReady();
             } else {
-                // Otherwise, scroll into view
                 container.scrollTo({
                     left: targetLeft,
                     behavior: 'smooth',
@@ -187,20 +183,18 @@ function showBookDetails(cardElement) {
                     }
                 };
 
-                // Wait for smooth scroll to finish using 'scrollend' event
                 if ('onscrollend' in window) {
                     container.addEventListener('scrollend', triggerOnce, { once: true });
                 }
-                
-                // Safety fallback timeout in case scrollend is missed or doesn't fire
+
+                // Fallback timeout in case scrollend does not fire
                 setTimeout(triggerOnce, 400);
             }
         } else {
-            // Fallback if container or card element is missing
             startTransitionWhenReady();
         }
     } else {
-        // Fallback: no View Transition API support
+        // Fallback for browsers without View Transitions API
         document.querySelector('.menu')?.classList.add('nav-hidden');
         detailCoverImg.src = book.url;
         overlay?.classList.add('show');
@@ -217,12 +211,11 @@ function hideBookDetails() {
     if (document.startViewTransition && _lastTransitionCardImg) {
         const cardImg = _lastTransitionCardImg;
 
-        // ▶ Step 1: start the height/width collapse animation immediately.
+        // Collapse card dimensions first before morphing the cover back
         detailCard.classList.remove('show');
         document.body.style.overflow = '';
 
-        // ▶ Step 2: once height (mobile) or width (desktop) finishes collapsing,
-        //   kick off the view transition so the cover morphs back to the card.
+        // Once height (mobile) or width (desktop) collapses, run the close view transition
         let vtStarted = false;
 
         const startCloseVT = () => {
@@ -230,14 +223,13 @@ function hideBookDetails() {
             vtStarted = true;
 
             const transition = document.startViewTransition(() => {
-                // ── OLD STATE already captured (card collapsed, overlay visible) ─
-                // ── NEW STATE: transfer name back to card img, hide overlay ──────
+                // Transfer view-transition-name back to the card image and hide overlay
                 detailCoverImg.style.viewTransitionName = '';
                 cardImg.style.viewTransitionName = 'book-cover-hero';
 
                 overlay.classList.remove('show');
                 overlay.classList.add('vt-active');
-                // Freeze any remaining card CSS transitions during the morph.
+                // Freeze remaining card CSS transitions during the morph
                 detailCard.classList.add('vt-active');
             });
 
@@ -250,7 +242,7 @@ function hideBookDetails() {
             });
         };
 
-        // Listen for the structural collapse (height on mobile, width on desktop).
+        // Wait for the structural collapse (height on mobile, width on desktop)
         const onCollapse = (e) => {
             if (e.propertyName === 'height' || e.propertyName === 'width') {
                 detailCard.removeEventListener('transitionend', onCollapse);
@@ -259,7 +251,7 @@ function hideBookDetails() {
         };
         detailCard.addEventListener('transitionend', onCollapse);
 
-        // Safety fallback in case transitionend never fires (reduced-motion etc).
+        // Fallback timeout if transitionend never fires (e.g. reduced-motion)
         setTimeout(startCloseVT, 500);
     } else {
         overlay.classList.remove('show');

@@ -42,14 +42,12 @@
     </style>
     <script>
         (function () {
-            // 1. Restore Theme immediately
+            // Restore theme and language before first paint to prevent FOUC
             const savedTheme = localStorage.getItem('theme');
             if (savedTheme === 'dark') {
                 document.documentElement.classList.add('dark-theme');
             }
 
-            // 2. Restore Language immediately (Optional, but helps reducing text flicker)
-            // This sets a global variable that script.js can use later to skip reading storage again
             window.savedLang = localStorage.getItem('language') || 'bn';
         })();
     </script>
@@ -101,27 +99,22 @@
 </body>
 <script>
     window.addEventListener('DOMContentLoaded', () => {
-        // Check if the URL contains the query parameter
         const urlParams = new URLSearchParams(window.location.search);
 
+        // Auto-open the first publication modal when ?openFirst=true is present
         if (urlParams.get('openFirst') === 'true') {
             const contentBody = document.getElementById('content-body');
 
-            // Create a MutationObserver to wait for the async content to load
+            // Wait for async book cards to be rendered into #content-body
             const observer = new MutationObserver((mutations, obs) => {
-                // Find the first dynamically generated book card
                 const firstBookCard = document.querySelector('.book-card');
 
                 if (firstBookCard) {
-                    // Trigger the existing function to show the modal
                     window.showBookDetails(firstBookCard);
-
-                    // Stop observing once the modal is triggered
                     obs.disconnect();
                 }
             });
 
-            // Start observing the content body for child element additions
             if (contentBody) {
                 observer.observe(contentBody, { childList: true, subtree: true });
             }

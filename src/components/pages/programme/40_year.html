@@ -25,7 +25,6 @@
 
     <!-- Scripts -->
     <script src="../../script/components.js" defer></script>
-    <!-- Assuming data.js and utils.js exist in your project as referenced in index.html -->
     <script src="../../script/data.js" defer></script>
     <script src="../../script/utils.js" defer></script>
     <script src="../../script/modal.js" defer></script>
@@ -33,19 +32,17 @@
 
     <script>
         (function () {
-            // 1. Restore Theme immediately
+            // Restore theme and language before first paint to prevent FOUC
             const savedTheme = localStorage.getItem('theme');
             if (savedTheme === 'dark') {
                 document.documentElement.classList.add('dark-theme');
             }
 
-            // 2. Restore Language immediately
             window.savedLang = localStorage.getItem('language') || 'bn';
         })();
     </script>
 
     <style>
-        /* Helper for language toggling visibility if not in style.css */
         .lang-content {
             display: none;
         }
@@ -99,10 +96,8 @@
             <section class="gallery-section">
                 <h2 class="section-heading">Ceremony Highlights</h2>
 
-                <!-- IMPORTANT: Added id="galleryScroll" here so the JS can find it -->
+                <!-- Image gallery scroll container -->
                 <div class="scroll-container" id="galleryScroll">
-                    <!-- Replace sources with actual images -->
-                    <!-- Replace sources with actual images -->
                     <figure class="scroll-item">
                         <img src="../../../40 years/slide 1.jpeg" alt="Inauguration">
                         <figcaption class="item-caption">Fig.1 - Inaugural Flag Hoisting Ceremony</figcaption>
@@ -124,7 +119,7 @@
                         <figcaption class="item-caption">Fig.5 - Keynote Speech</figcaption>
                     </figure>
                 </div>
-                <!-- NEW: Dot Indicator Container -->
+                <!-- Pagination dot indicators -->
                 <div class="scroll-dots" id="galleryDots"></div>
             </section>
 
@@ -338,7 +333,6 @@
                 <h2 class="section-heading">Video Archives</h2>
                 <div class="video-container">
                     <div class="video-wrapper">
-                        <!-- Use responsive iframe sizing -->
                         <iframe src="https://www.youtube.com/embed/tXWPf0HQd5U" loading="lazy"
                             title="Color Test in water"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -371,9 +365,8 @@
             <section class="gallery-section">
                 <h2 class="section-heading">অনুষ্ঠানের বিশেষ মুহূর্ত</h2>
 
-                <!-- IMPORTANT: Added id="galleryScroll-bn" here so the JS can find it -->
+                <!-- Image gallery scroll container -->
                 <div class="scroll-container" id="galleryScroll-bn">
-                    <!-- Replace sources with actual images -->
                     <figure class="scroll-item">
                         <img src="../../../40 years/slide 1.jpeg" alt="উদ্বোধন">
                         <figcaption class="item-caption">চিত্র.১ - উদ্বোধনী পতাকা উত্তোলন অনুষ্ঠান</figcaption>
@@ -395,7 +388,7 @@
                         <figcaption class="item-caption">চিত্র.৫ - মূল বক্তব্য</figcaption>
                     </figure>
                 </div>
-                <!-- NEW: Dot Indicator Container -->
+                <!-- Pagination dot indicators -->
                 <div class="scroll-dots" id="galleryDots-bn"></div>
             </section>
 
@@ -610,7 +603,6 @@
                 <h2 class="section-heading">ভিডিও</h2>
                 <div class="video-container">
                     <div class="video-wrapper">
-                        <!-- Use responsive iframe sizing -->
                         <iframe src="https://www.youtube.com/embed/tXWPf0HQd5U" loading="lazy"
                             title="Color Test in water"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -635,19 +627,17 @@
     <button id="scrollToTopBtn" onclick="scrollToTop()" aria-label="Scroll to top"><i
             class="fa-solid fa-arrow-up"></i></button>
 
-    <!-- ACTIVATING THE SCROLL FUNCTION -->
+    <!-- Gallery scroll and pagination dots -->
     <script>
         document.addEventListener("DOMContentLoaded", () => {
-            // Apply horizontal scroll to both language sections. Note: the Bengali section ID is set to 'galleryScroll-bn'
             if (typeof enableMouseWheelScroll === 'function') {
                 enableMouseWheelScroll('galleryScroll');
-                enableMouseWheelScroll('galleryScroll-bn'); // Apply to the new Bengali gallery
+                enableMouseWheelScroll('galleryScroll-bn');
                 console.log("Horizontal scroll enabled for both galleries");
             } else {
                 console.error("enableMouseWheelScroll function not found in utils.js");
             }
 
-            // NEW: Initialize dot indicators for both galleries
             if (typeof setupGalleryDots === 'function') {
                 setupGalleryDots('galleryScroll', 'galleryDots');
                 setupGalleryDots('galleryScroll-bn', 'galleryDots-bn');

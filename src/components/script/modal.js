@@ -1,7 +1,7 @@
-// modal.js
-
 /**
- * --- Popup/Modal Management (Donation and Notices) ---
+ * modal.js
+ * Manages the donation modal and notice modal:
+ * opening/closing, QR code generation, amount selection, and UPI ID copy.
  */
 
 "use strict";
@@ -13,8 +13,7 @@ function generateTransactionReference() {
 }
 
 function generateUpiLink(amount) {
-    // Use constants from data.js via window
-    const encodedVpaName = encodeURIComponent(window.VPA_NAME); 
+    const encodedVpaName = encodeURIComponent(window.VPA_NAME);
     let upiLink = `upi://pay?pa=${window.UPI_ID}&pn=${encodedVpaName}&cu=INR&tr=${generateTransactionReference()}`;
     const amountFloat = parseFloat(amount);
     if (!isNaN(amountFloat) && amountFloat > 0) upiLink += `&am=${amountFloat.toFixed(2)}`;
@@ -35,8 +34,7 @@ function updateQrCode(amount) {
 
 function selectAmount(amount) {
     const amountButtons = document.querySelectorAll('#donationAmountSelectors .amount-btn');
-    // Update global state
-    window.currentDonationAmount = amount; 
+    window.currentDonationAmount = amount;
     amountButtons.forEach(btn => btn.classList.remove('active'));
     const selectedButton = document.querySelector(`.amount-btn[data-amount="${amount}"]`);
     if (selectedButton) selectedButton.classList.add('active');
@@ -45,9 +43,8 @@ function selectAmount(amount) {
 
 function showDonationPopup() {
     const donationCard = document.getElementById('donationCard');
-    if (donationCard) { 
-        // Use global state
-        selectAmount(window.currentDonationAmount || 100); 
+    if (donationCard) {
+        selectAmount(window.currentDonationAmount || 100);
         donationCard.showModal();
     }
 }
@@ -75,7 +72,6 @@ function hideNoticePopup() {
 }
 
 function copyUpiId() {
-    // Use global constant UPI_ID and window.showSubscriptionMessage
     navigator.clipboard.writeText(window.UPI_ID)
         .then(() => window.showSubscriptionMessage('msg_upi_copied')) 
         .catch(() => window.showSubscriptionMessage('msg_upi_fail'));

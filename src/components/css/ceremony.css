@@ -1,21 +1,14 @@
-/* ceremony.css - Specific styles for the ceremony page (Nested) */
-/* Adapted to match Gruvbox-inspired theme from style.css */
+/* ceremony.css - Programme/ceremony page layout, gallery, dignitaries, and schedule */
 
-/* Container overrides */
 .ceremony-container {
     max-width: 1200px;
     margin: 0 auto;
-    /* Use standardized variables */
     padding: var(--space-md);
-    /* Calculate top padding based on nav height */
-
     font-family: var(--font-body);
 
-    /* Header Styles */
     .ceremony-header {
         text-align: center;
         margin-bottom: var(--space-xl);
-        /* 40px */
         color: var(--text-color-primary);
 
         h1 {
@@ -30,12 +23,10 @@
         }
     }
 
-    /* Shared Section Heading */
     .section-heading {
         font-family: var(--font-heading);
         text-align: center;
         margin: var(--space-xl) 0 var(--space-lg);
-        /* 40px 0 30px */
         font-size: var(--font-size-h2);
         color: var(--primary-color);
         position: relative;
@@ -46,33 +37,26 @@
 /* Horizontal Scroll Gallery */
 .gallery-section {
     margin-bottom: 90px;
-    /* Kept specific as it's a large section break */
     position: relative;
-    /* Make it a positioning context for the dots */
 
     .scroll-container {
         display: flex;
         overflow-x: auto;
         gap: var(--space-md);
         padding: var(--space-md) var(--space-xs);
-        /* 20px 5px */
 
-        /* UPDATED: Changed to auto to prevent scrollbar overlap on some systems */
+        /* Hide scrollbars across browsers */
         scrollbar-width: none;
-        /* Firefox */
         -ms-overflow-style: none;
-        /* IE and Edge */
 
         &::-webkit-scrollbar {
             display: none;
-            /* Chrome, Safari, Opera */
         }
 
         .scroll-item {
             flex: 0 0 auto;
             width: 350px;
             padding-bottom: 0;
-            /* Removing bottom padding here as figcaption provides it */
             border-radius: var(--border-radius-medium);
             overflow: hidden;
             box-shadow: var(--card-shadow);
@@ -80,9 +64,6 @@
             background-color: var(--surface-color);
             display: flex;
             flex-direction: column;
-
-            /* UPDATED: Commented out because parent snap is disabled */
-            /* scroll-snap-align: start; */
 
             &:hover {
                 transform: scale(1.02);
@@ -95,23 +76,20 @@
                 display: block;
             }
 
-            /* Added Caption Styling */
             figcaption,
             .item-caption {
                 text-align: center;
-                /* Top/Bottom padding for "well spaced" look: 15px 10px */
                 padding: 15px var(--space-sm);
                 color: var(--text-color-secondary);
                 font-size: var(--font-size-p);
                 line-height: 1.4;
                 font-family: var(--font-body);
                 border-top: 1px solid var(--card-border-color);
-                /* Optional separator */
             }
         }
     }
 
-    /* Dot Indicator Styling */
+    /* Pagination Dots */
     .scroll-dots {
         text-align: center;
         position: absolute;
@@ -121,11 +99,8 @@
 
         .dot {
             height: var(--space-sm);
-            /* 10px */
             width: var(--space-sm);
-            /* 10px */
             margin: 0 var(--space-xs);
-            /* 5px */
             background-color: var(--card-border-color);
             border-radius: 50%;
             display: inline-block;
@@ -136,7 +111,6 @@
             &.active {
                 background-color: var(--primary-color);
                 transform: scale(1.4);
-                /* Larger when active */
                 box-shadow: 0 2px 5px var(--primary-color-dim);
             }
 
@@ -153,10 +127,8 @@
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-xl);
-    /* 30px */
     justify-content: center;
     margin-bottom: var(--space-2xl);
-    /* 50px */
 
     li::marker {
         content: "";
@@ -168,7 +140,6 @@
         border-radius: var(--border-radius-medium);
         padding: var(--space-md) 0;
         width: 160px;
-        /* 30px */
         text-align: center;
         position: relative;
         box-shadow: var(--card-shadow);
@@ -186,9 +157,7 @@
             transform: translateX(-50%);
             background: var(--primary-color);
             color: var(--surface-color);
-            /* Light text on primary bg */
             padding: var(--space-xs) var(--space-sm);
-            /* 5px 10px */
             border-radius: var(--border-radius-medium);
             font-size: calc(var(--font-size-p)*0.8);
             font-weight: var(--font-weight-heavy);
@@ -209,7 +178,6 @@
             font-family: var(--font-heading);
             font-size: var(--font-size-h3);
             margin: var(--space-sm) 0 var(--space-xs);
-            /* 10px 0 5px */
             color: var(--text-color-primary);
         }
     }
@@ -222,7 +190,6 @@
     background-color: var(--surface-color-alt);
     border-radius: var(--border-radius-medium);
     border-left: var(--space-xs) solid var(--primary-color);
-    /* 5px */
     box-shadow: var(--card-shadow);
     overflow: hidden;
 
@@ -240,7 +207,6 @@
 
     .event-details {
         padding: 15px var(--space-md);
-        /* 15px 20px */
         flex-grow: 1;
 
         h4 {
@@ -251,7 +217,6 @@
 
         p {
             margin: var(--space-xs) 0 0;
-            /* 5px 0 0 */
             font-size: var(--font-size-p);
             color: var(--text-color-secondary);
         }
@@ -261,14 +226,12 @@
 /* Video Section */
 .video-section {
     padding-bottom: var(--space-2xl);
-    /* 50px */
 }
 
 .video-container {
     display: grid;
     grid-template-columns: 1fr;
     gap: var(--space-lg);
-    /* 30px */
 
     @media (min-width: 768px) {
         grid-template-columns: 1fr 1fr;
@@ -277,7 +240,7 @@
     .video-wrapper {
         position: relative;
         padding-bottom: 56.25%;
-        /* 16:9 Aspect Ratio */
+        /* 16:9 aspect ratio */
         height: 0;
         border-radius: var(--border-radius-medium);
         overflow: hidden;
@@ -295,15 +258,13 @@
     }
 }
 
-/* Participants - Circular */
+/* Participants Grid */
 .participants-grid {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: var(--space-lg);
-    /* 30px */
     margin-bottom: var(--space-2xl);
-    /* 50px */
 
     li::marker {
         content: "";
@@ -318,11 +279,9 @@
             height: 150px;
             overflow: hidden;
             margin: 0 auto var(--space-sm);
-            /* 10px */
             transition: transform 0.2s ease;
             background-color: var(--surface-color);
             --s: 150px;
-            /* adjust to control the size */
 
             width: var(--s);
             aspect-ratio: 1;
@@ -360,17 +319,14 @@
     .program-card {
         display: flex;
         flex-wrap: wrap;
-        /* Using variables for the gradient background */
         background: linear-gradient(135deg, var(--surface-color-alt) 0%, var(--surface-color) 100%);
         border-left: var(--space-xs) solid var(--primary-color);
         border-left-width: var(--space-xs);
-        /* 5px */
         border-radius: var(--border-radius-medium);
         overflow: hidden;
         box-shadow: var(--card-shadow);
         transition: box-shadow 0.3s ease;
         margin-bottom: var(--space-lg);
-        /* 30px */
 
         &:hover {
             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
@@ -379,7 +335,6 @@
         .program-content {
             flex: 1 1 400px;
             padding: var(--space-lg);
-            /* 40px */
 
             h2 {
                 color: var(--primary-color);
@@ -387,7 +342,6 @@
                 font-size: var(--font-size-h2);
                 text-transform: uppercase;
                 margin-bottom: var(--space-sm);
-                /* 10px */
                 letter-spacing: 0.05em;
             }
 
@@ -395,7 +349,6 @@
                 font-family: var(--font-heading);
                 font-size: var(--font-size-h3);
                 margin-bottom: var(--space-md);
-                /* 20px */
                 color: var(--text-color-primary);
             }
 
@@ -430,7 +383,6 @@
             }
         }
 
-        /* Responsive */
         @media (max-width: 768px) {
             flex-direction: column-reverse;
 
@@ -441,14 +393,11 @@
     }
 }
 
-/* HTML: <div class="ribbon">Your text content</div> */
+/* Ribbon Badge */
 .ribbon {
     --s: 1.8em;
-    /* the ribbon size */
     --d: .8em;
-    /* the depth */
     --c: .8em;
-    /* the cutout part */
 
     padding: var(--d) calc(var(--s) + .5em) 0;
     line-height: 1.8;
@@ -459,7 +408,6 @@
             hsla(0, 0%, 0%, 0.267) 62.5%, hsla(0, 0%, 0%, 0) 0 87.5%, hsla(0, 0%, 0%, 0.533) 0) 100%/50% 100% no-repeat;
     clip-path: polygon(0 0, calc(var(--s) + var(--d)) 0, calc(var(--s) + var(--d)) var(--d), calc(100% - var(--s) - var(--d)) var(--d), calc(100% - var(--s) - var(--d)) 0, 100% 0, calc(100% - var(--c)) calc(50% - var(--d)/2), 100% calc(100% - var(--d)), calc(100% - var(--s)) calc(100% - var(--d)), calc(100% - var(--s)) 100%, var(--s) 100%, var(--s) calc(100% - var(--d)), 0 calc(100% - var(--d)), var(--c) calc(50% - var(--d)/2));
     background-color: var(--primary-color);
-    /* the main color */
     font-size: var(--font-size-p);
     font-weight: bold;
     color: var(--surface-color);

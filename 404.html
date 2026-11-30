@@ -33,13 +33,11 @@
             align-items: center;
             justify-content: center;
             min-height: 60vh;
-            /* Centers vertically within the view */
             text-align: center;
         }
 
         .error-code {
             font-size: clamp(6rem, 15vw, 10rem);
-            /* Responsive giant text */
             font-family: var(--font-heading);
             font-weight: var(--font-weight-heavy);
             color: var(--primary-color);
@@ -56,7 +54,6 @@
             max-width: 600px;
         }
 
-        /* Language Toggle Visibility Logic */
         .lang-content {
             display: none;
         }
@@ -68,7 +65,7 @@
 
     <script>
         (function () {
-            // Instant Theme & Language Restore to prevent flash
+            // Restore theme and language before first paint to prevent FOUC
             const savedTheme = localStorage.getItem('theme');
             if (savedTheme === 'dark') {
                 document.documentElement.classList.add('dark-theme');

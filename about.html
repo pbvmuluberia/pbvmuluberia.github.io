@@ -39,10 +39,7 @@
     </style>
     <script>
         (function () {
-            // 1. Restore Theme immediately
-
-            // 2. Restore Language immediately (Optional, but helps reducing text flicker)
-            // This sets a global variable that script.js can use later to skip reading storage again
+            // Restore language before first paint to prevent FOUC
             window.savedLang = localStorage.getItem('language') || 'bn';
         })();
     </script>
@@ -230,7 +227,7 @@
         </div>
     </div>
 
-    <!-- Donation Overlay (Repeated for standalone functionality) -->
+    <!-- Donation modal -->
     <div id="donation-modal-placeholder"></div>
 
     <button id="scrollToTopBtn" onclick="scrollToTop()" aria-label="Scroll to top"><i

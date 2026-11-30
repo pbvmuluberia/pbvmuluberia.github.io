@@ -43,13 +43,12 @@
     </style>
     <script>
         (function () {
-            // 1. Restore Theme immediately
+            // Restore theme and language before first paint to prevent FOUC
             const savedTheme = localStorage.getItem('theme');
             if (savedTheme === 'dark') {
                 document.documentElement.classList.add('dark-theme');
             }
 
-            // 2. Restore Language immediately
             window.savedLang = localStorage.getItem('language') || 'bn';
         })();
     </script>

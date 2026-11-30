@@ -1,4 +1,4 @@
-/* --- blog.css --- */
+/* events.css - Blog / Events feed layout, cards, and tag filters */
 
 
 /* Layout & Grid */
@@ -66,7 +66,6 @@
     display: block;
     height: 200px;
     width: 100%;
-    /* Changed from auto to 100% for better card fit */
     object-fit: cover;
     border-top-left-radius: var(--border-radius-medium);
     border-top-right-radius: var(--border-radius-medium);
@@ -103,7 +102,7 @@
 }
 
 
-/* --- MODIFIED SECTION: Interactive Radio Tags --- */
+/* Interactive Radio Tags */
 
 .tag-option {
     display: inline-block;
@@ -111,47 +110,39 @@
     margin-bottom: var(--space-sm);
 }
 
-/* 1. Hide the actual radio input */
+/* Hide the native radio input; the label acts as the interactive tag */
 .tag-radio-group input[type="radio"] {
     display: none;
 }
 
-/* 2. Make the Label clickable and interactive */
 .tag-radio-group label {
     cursor: pointer;
     transition: all 0.2s ease;
     user-select: none;
     padding: 4px 10px;
-    /* Adjust padding for better look */
-    /* Override margin-top from HTML for cleaner flow */
     margin-top: 0 !important;
 }
 
-/* 3. Hover state for all tags */
 .tag-radio-group label:hover {
     transform: translateY(-2px);
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 }
 
-/* 4. CHECKED state for the primary tag (Show All, Travel) */
+/* Checked state for primary tag */
 .tag-radio-group input[type="radio"]:checked+label.tag {
     background-color: var(--primary-color);
     opacity: 1;
     color: var(--surface-color);
     box-shadow: 0 0 0 3px var(--primary-color), 0 2px 5px rgba(0, 0, 0, 0.3);
-    /* Add highlight */
 }
 
-/* 5. CHECKED state for the secondary/grey tags */
+/* Checked state for secondary tags */
 .tag-radio-group input[type="radio"]:checked+label.tag-grey {
     background-color: var(--primary-color);
     color: var(--surface-color);
     border-color: var(--primary-color);
     box-shadow: 0 0 0 3px var(--primary-color), 0 2px 5px rgba(0, 0, 0, 0.3);
-    /* Add highlight */
 }
-
-/* ------------------------------------------- */
 
 
 .list-group {
@@ -235,8 +226,6 @@
 }
 
 a {
-
-    /* link */
     &:link {
         display: block;
         border: none

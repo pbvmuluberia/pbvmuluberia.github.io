@@ -14,17 +14,15 @@
 
   <!-- External Libraries -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <!-- Assuming qrcodejs is used elsewhere, kept for compatibility -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script>
     (function () {
-      // 1. Restore Theme immediately
+      // Restore theme and language before first paint to prevent FOUC
       const savedTheme = localStorage.getItem('theme');
       if (savedTheme === 'dark') {
         document.documentElement.classList.add('dark-theme');
       }
 
-      // 2. Restore Language immediately
       window.savedLang = localStorage.getItem('language') || 'bn';
     })();
   </script>
@@ -40,13 +38,12 @@
     }
   </style>
 
-  <!-- Global Styles (Assumed to contain :root variables) -->
+  <!-- Stylesheets -->
   <link rel="stylesheet" href="../../css/style.css">
   <link rel="stylesheet" href="../../css/navbar.css">
-  <!-- Page Specific Styles (Updated below) -->
   <link rel="stylesheet" href="../../css/results.css">
 
-  <!-- Scripts (Assuming these local paths are correct) -->
+  <!-- Scripts -->
   <script src="../../script/components.js" defer></script>
   <script src="../../script/data.js" defer></script>
   <script src="../../script/utils.js" defer></script>
@@ -55,7 +52,7 @@
 </head>
 
 <body>
-  <!-- Navbar Placeholder -->
+  <!-- Navigation Bar -->
   <nav class="menu">
     <img src="https://raw.githubusercontent.com/t4saha/PBVM-Uluberia-Vigyan-Kendra/main/Logo/pvbm_logo_gold.png"
       alt="Logo" class="nav-logo"
@@ -116,27 +113,24 @@
     </div>
 
     <script>
-      // *** YOUR DEPLOYED WEB APP EXECUTION URL ***
       const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxhSsq4NAqhHmMLcO1Dj2hrZHxE6l3rTkv0Go8NYDhp7-V5SfQ_mwdsGvuQXBH8reA84w/exec";
 
       const resultDiv = document.getElementById('result-display');
 
       async function searchData() {
-        // 1. GET ELEMENTS
         const yearInput = document.getElementById('yearInput');
         const rollNoInput = document.getElementById('rollNoInput');
-        const searchBtn = document.getElementById('searchBtn'); // Get the button
+        const searchBtn = document.getElementById('searchBtn');
         const resultDiv = document.getElementById('result-display');
 
         const year = yearInput.value.trim();
         const rollNo = rollNoInput.value.trim();
 
-        // Clear previous formatting
         resultDiv.className = '';
         const rollRegex = /^[U][L]\/\d{4,5}$/;
         const yearRegex = /^\d{4}$/;
 
-        // 2. VALIDATION (Do not disable button yet)
+        // Validate inputs before disabling the search button
         if (!year || !yearRegex.test(year)) {
           resultDiv.setAttribute('data-translate-key', 'enter_valid_year');
           resultDiv.innerHTML = 'Please enter a valid 4-digit Year. e.g., 2024';
@@ -153,8 +147,7 @@
           return;
         }
 
-        // 3. DISABLE BUTTON & SHOW LOADER
-        searchBtn.disabled = true; // Disable the button
+        searchBtn.disabled = true;
 
         resultDiv.removeAttribute('data-translate-key');
         resultDiv.innerHTML = '<div class="loader"></div>';
@@ -240,7 +233,6 @@
           resultDiv.className = 'error';
           console.error("Fetch Error:", error);
         } finally {
-          // 4. RE-ENABLE BUTTON (Runs on both Success and Error)
           searchBtn.disabled = false;
         }
 

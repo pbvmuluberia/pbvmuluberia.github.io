@@ -26,7 +26,6 @@
 
     <!-- Scripts -->
     <script src="../../script/components.js" defer></script>
-    <!-- Assuming data.js and utils.js exist in your project as referenced in index.html -->
     <script src="../../script/data.js" defer></script>
     <script src="../../script/utils.js" defer></script>
     <script src="../../script/modal.js" defer></script>
@@ -34,19 +33,17 @@
 
     <script>
         (function () {
-            // 1. Restore Theme immediately
+            // Restore theme and language before first paint to prevent FOUC
             const savedTheme = localStorage.getItem('theme');
             if (savedTheme === 'dark') {
                 document.documentElement.classList.add('dark-theme');
             }
 
-            // 2. Restore Language immediately
             window.savedLang = localStorage.getItem('language') || 'bn';
         })();
     </script>
 
     <style>
-        /* Helper for language toggling visibility if not in style.css */
         .lang-content {
             display: none;
         }
@@ -922,19 +919,17 @@
         <i class="fa-solid fa-arrow-up"></i>
     </button>
 
-    <!-- ACTIVATING THE SCROLL FUNCTION -->
+    <!-- Gallery scroll and pagination dots -->
     <script>
         document.addEventListener("DOMContentLoaded", () => {
-            // Apply horizontal scroll to both language sections. Note: the Bengali section ID is set to 'galleryScroll-bn'
             if (typeof enableMouseWheelScroll === 'function') {
                 enableMouseWheelScroll('galleryScroll');
-                enableMouseWheelScroll('galleryScroll-bn'); // Apply to the new Bengali gallery
+                enableMouseWheelScroll('galleryScroll-bn');
                 console.log("Horizontal scroll enabled for both galleries");
             } else {
                 console.error("enableMouseWheelScroll function not found in utils.js");
             }
 
-            // NEW: Initialize dot indicators for both galleries
             if (typeof setupGalleryDots === 'function') {
                 setupGalleryDots('galleryScroll', 'galleryDots');
                 setupGalleryDots('galleryScroll-bn', 'galleryDots-bn');

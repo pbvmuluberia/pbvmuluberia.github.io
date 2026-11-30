@@ -1,12 +1,12 @@
-// data.js
-
 /**
- * --- Configuration, Data Storage, and Constants ---
+ * data.js
+ * Configuration, data storage, and constants.
+ * Defines translations, API endpoints, UPI payment info, and global state.
  */
 
 "use strict";
 
-// Language translation dictionary
+/** Bilingual translation dictionary (English + Bengali). */
 const translations = {
     'en': {
         'organisation': 'Paschim Banga Vigyan Mancha',
@@ -283,18 +283,18 @@ const translations = {
 const JSON_URL_EN = "https://gist.githubusercontent.com/pbvmuluberia/b6bf520cce8c1b0167a6657b2c60e4d2/raw/4d50bd96c875be07d6e5c499e6e2f93f801dcab8/book.json";
 const JSON_URL_BN = "https://gist.githubusercontent.com/pbvmuluberia/e5e2122ddf3ac7489e61be9f81e475fd/raw/1f9b3e72d2a00165383ccff57c83385a72340c0c/book_bn.json";
 
-// Global data store for fetched book data
+/** Global cache for fetched book data, keyed by language code. */
 window.bookData = { en: null, bn: null };
 
-// UPI payment constants
+/** UPI payment details. */
 const UPI_ID = '9433361030@ucobank';
 const VPA_NAME = 'Paschim Banga Vigyan Mancha (Uluberia Vigyan Kendra)';
 
-// State variables
+/** Mutable state: selected donation amount and initialization flag. */
 let currentDonationAmount = 100;
 let isInitialized = false;
 
-// Attach translations to window for access in other files
+// Expose all constants and state to window for cross-file access
 window.translations = translations;
 window.JSON_URL_EN = JSON_URL_EN;
 window.JSON_URL_BN = JSON_URL_BN;
