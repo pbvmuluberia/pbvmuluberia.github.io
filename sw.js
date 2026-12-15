@@ -1,13 +1,9 @@
-<<<<<<< HEAD
-const CACHE_NAME = 'pbvm-ulb-v45';
-=======
 /**
  * Service Worker
  * Provides offline caching for application shell, static assets, and third-party libraries.
  */
 
-const CACHE_NAME = 'pbvm-ulb-v44';
->>>>>>> 0538b13 (refactor: clean up comments and improve code documentation across html, css, and js files)
+const CACHE_NAME = 'pbvm-ulb-v46';
 const ASSETS_TO_CACHE = [
     './',
     './index.html',

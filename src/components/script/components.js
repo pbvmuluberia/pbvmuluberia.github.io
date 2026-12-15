@@ -165,7 +165,7 @@ const ComponentGenerator = {
                             <ul>
                                 <li><b>Howrah Zilla Vigyan Manosikota-o-Medha Aviksha 2026</b> has been completed. Visit here for results.</li>
                                 <a href="./publications.html?scroll=main- content&openFirst=true">Buy Question Bank</a>
-                                <a href="./src/components/pages/aviksha/admit.html">Admit Card</a>
+                                <a href="./src/components/pages/aviksha/result.html">View Result</a>
                                 <p>&nbsp;</p>
                                 <li>Cultural Competition 2026 has been successfully completed.</li>
                                 <a href="./src/components/pages/programme/40_year_8_26.html">CheckResult.</a>
@@ -176,7 +176,7 @@ const ComponentGenerator = {
                             <ul>
                                 <li><b>হাওড়া জেলা বিজ্ঞান মানসিকতা-ও-মেধা অভিক্ষা ২০২৬</b> সফলভাবে সম্পন্ন হয়েছে। ফলাফলের জন্য যোগাযোগ রাখুন।</li> 
                                 <a href = "./publications.html?scroll=main- content&openFirst=true" > প্রশ্ন বিচিত্রা কিনুন </a>
-                                <a href="./src/components/pages/aviksha/admit.html">অ্যাডমিট</a>
+                                <a href="./src/components/pages/aviksha/result.html">ফলাফল</a>
                                 <p>&nbsp;</p>
                                 <li>সাংস্কৃতিক প্রতিযোগীতা ২০২৬ সফলভাবে সম্পন্ন হয়েছে।</li>
                                 <a href="./src/components/pages/programme/40_year_8_26.html">ফলাফল দেখুন।</a>
