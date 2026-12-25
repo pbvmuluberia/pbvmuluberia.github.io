@@ -99,10 +99,10 @@
         </div>
         <div class="btn-group" style="display: flex; gap: var(--space-sm);">
           <button id="searchBtn" class="donate-btn"
-            style="font-size: var(--font-size-h3); align-self: center; border-radius: var(--border-radius-medium); padding: var(--space-sm) var(--space-md);"
+            style="font-size: var(--font-size-hp); align-self: center; border-radius: var(--border-radius-medium); padding: var(--space-sm) var(--space-md);"
             onclick="searchData()" data-translate-key="search_result_button">Search Result</button>
           <button class="donate-btn"
-            style="font-size: var(--font-size-h3); align-self: center; border-radius: var(--border-radius-medium); padding: var(--space-sm) var(--space-md);"
+            style="font-size: var(--font-size-p); align-self: center; border-radius: var(--border-radius-medium); padding: var(--space-sm) var(--space-md);"
             onclick="window.print();" data-translate-key="print_result_button">Print</button>
         </div>
       </div>
@@ -202,13 +202,18 @@
                           </tr>
                           <tr class="highlight-row">
                               <td data-translate-key="grade">Grade:</td>
-                              <td class="grade-highlight result-value">${student.grade}</td>
+                              <td id="grade" class="grade-highlight result-value">${student.grade}</td>
                           </tr>
                       </tbody>
                   </table>
               </div>`;
 
             resultDiv.innerHTML = outputHTML;
+
+            const gradeEl = document.getElementById('grade');
+            if (gradeEl && student.grade?.trim().toLowerCase() === 'absent') {
+              gradeEl.classList.add('error');
+            }
             resultDiv.className = 'success';
 
           } else if (data.status === 'not_found') {

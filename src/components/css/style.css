@@ -670,3 +670,7 @@ html {
         bottom: var(--space-md);
     }
 }
+
+.error {
+    color: var(--error-color) !important;
+}

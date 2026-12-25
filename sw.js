@@ -3,7 +3,7 @@
  * Provides offline caching for application shell, static assets, and third-party libraries.
  */
 
-const CACHE_NAME = 'pbvm-ulb-v46';
+const CACHE_NAME = 'pbvm-ulb-v47';
 const ASSETS_TO_CACHE = [
     './',
     './index.html',
